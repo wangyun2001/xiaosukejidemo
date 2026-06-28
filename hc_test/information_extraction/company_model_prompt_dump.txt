@@ -1,0 +1,205 @@
+PROMPT_META={
+  "source_file": "/Volumes/agent-platform/AAAAAA/12-Agent活动/上海星怡数字科技有限公司介绍.pdf",
+  "document_chars": 9216,
+  "sent_document_chars": 9216,
+  "was_truncated": false
+}
+
+===== MESSAGE 0 role=system chars=122 =====
+
+你是专业的公司信息抽取助手。你的任务是从公司介绍、宣传册、官网资料、PDF 或 Word 文本中抽取结构化字段。必须基于原文，不能臆造；没有出现的信息按字段要求输出 null 或“不确定”。输出必须是合法 JSON，不要输出 Markdown。
+
+===== MESSAGE 1 role=user chars=10917 =====
+
+请根据《抽取字段说明》，从《公司资料文本》中抽取公司信息。
+
+要求：
+1. 严格按照给定 JSON schema 的中文字段名输出。
+2. 字段结果直接写在字段名后，不要包裹为子对象。
+3. 不要输出证据、置信度、来源页码或解释。
+4. 只抽取 JSON schema 中定义的字段，不要输出 schema 外字段。
+5. 只输出 JSON 对象，不要额外解释。
+
+JSON schema：
+{
+  "元信息": {
+    "源文件": "string",
+    "模型": "string",
+    "文档是否截断": "boolean"
+  },
+  "A. 基础信息": {
+    "公司名称": "string|null",
+    "成立年份": "string|null",
+    "公司人员规模": "string|null",
+    "注册资金": "string|null",
+    "所在城市": "string|null",
+    "公司官网": "string|null",
+    "联系人姓名": "string|null",
+    "联系人手机号或邮箱": "string|null"
+  },
+  "B. 产品与业务能力": {
+    "核心产品或服务": "string|null",
+    "服务行业": "string|null",
+    "典型客户类型": "string|null",
+    "是否具备智能诊修相关能力": "具备|不具备|不确定"
+  },
+  "C. 公司资质筛选": {
+    "CMMI": "已具备|申请中|暂不具备|不确定",
+    "ISO9001": "已具备|申请中|暂不具备|不确定",
+    "ISO20000": "已具备|申请中|暂不具备|不确定",
+    "ISO27001": "已具备|申请中|暂不具备|不确定",
+    "等保": "已具备|申请中|暂不具备|不确定",
+    "高新技术企业": "已具备|申请中|暂不具备|不确定"
+  }
+}
+
+《抽取字段说明》
+抽取字段说明：
+1. 基础信息
+   - 公司名称：抽取公司完整中文名称；如果只出现英文名，也可以抽取英文名。
+   - 成立年份：只输出年份，例如 2018；原文没有明确年份时输出 null。
+   - 公司人员规模：保留原文中的人数、区间或规模描述，例如 101-300 人。
+   - 注册资金：保留原文金额和单位，例如 1000 万元。
+   - 所在城市：抽取公司所在地城市，例如 上海、北京。
+   - 公司官网：抽取官网 URL；如果没有官网，输出 null。
+   - 联系人姓名：抽取商务联系人、销售联系人、项目联系人等姓名。
+   - 联系人手机号或邮箱：抽取手机号、电话或邮箱；多个联系方式用中文分号连接。
+2. 产品与业务能力
+   - 核心产品或服务：概括公司主要产品、服务、解决方案或平台。
+   - 服务行业：概括服务行业，例如汽车、主机厂、售后服务、文旅、数字娱乐等。
+   - 典型客户类型：抽取或概括客户类型，例如主机厂、4S店集团、车联网平台、政府、景区等。
+   - 是否具备智能诊修相关能力：如果原文明确出现智能诊断、远程诊断、智能维修、维修工单、维修知识库、汽车售后诊修平台等能力，输出“具备”；如果明确无相关能力，输出“不具备”；信息不足输出“不确定”。
+3. 公司资质筛选
+   - CMMI、ISO9001、ISO20000、ISO27001、等保、高新技术企业均输出状态。
+   - 原文明确已获得、已认证、通过认证、具有证书时输出“已具备”。
+   - 原文明确正在申请、申请中、筹备认证时输出“申请中”。
+   - 原文明确没有、不具备时输出“暂不具备”。
+   - 原文没有提到时输出“不确定”。
+
+《公司资料文本》
+文件：/Volumes/agent-platform/AAAAAA/12-Agent活动/上海星怡数字科技有限公司介绍.pdf
+上海星怡数字科技有限公司Shanghai Joystar Digital Technology Co., Ltd
+
+关于星怡About Joystar
+作为公认的视觉科技行业的优质头部企业，星怡已经成功发展为数字 文化娱乐产品的开发与运营商。星怡核心团队的主要构成为数字艺术 家与技术研发专家。凭借自身强大的创意设计与技术实现能力，不断 探索科技技术的跨界应用与融合，旨在为用户提供强娱乐性、互动性， 高情绪价值的产品服务，自创视觉科技+的业务模式，用创新型视觉科技为传统应用场景赋能增值。
+As a recognized high-quality leading enterprise in the film and television technology industry, Joystar has successfully upgraded to a developer and operator of digitalcultural and entertainment products. The main components of Joystar core team are digital artists and technology research and development experts. With its strongcreative design and technological implementation capabilities, we continuouslyexplore the cross-border application and integration of technology, aiming to provide users with highly entertaining, interactive, and emotionally valuable product services.
+
+关于星怡About Joystar在创意 +科技的双驱动力作用下，星怡将自身多年积累的视觉经验与前沿视听技术，交互式技术，以及 AI 相结合，以中华传统文化为核心内容，自主开发了两款旗舰型数字文化娱乐系列产品。并将在未来持续开发。Under the dual drive of technology and creativity, Joystar has independently developed two flagship digital cultural and entertainment products
+01.上古宇宙:中国神话录系列科技大展。 02.Hello World Show 
+
+产品介绍 / 上古宇宙：中国神话视觉科技大展Product introduction / Chinese mythology visual technology exhibition
+以中国神话故事为基座 ，用视觉科技，AI ，XR交互 式体验，装置艺术及光影效果呈现出全新的数字化 上古神话中神的世界，满足受众对于视觉，打卡 ， 趣味互动疗愈的多重需求。
+
+● 国内首次将Apple Vision Pro MR 体验与展览相结合，观众可以漫步在无边的仙境之中， 时而观赏视觉奇观 ，时而与虚拟生物近距离互动，伸出手来，也许几只蝴蝶会落在掌心，伴随灵动的音乐，穿梭于虚实之间。
+
+央视新闻频道专访 现场
+展览现场影像
+
+Apple苹果公司多位高管来到今日美术馆体验本次展览并进行技术与商务交流，大家惊叹于我们将Apple Vision Pro到MR功能完美应用到现实展览场景当中，并通过我们的技术开发能力，近乎完美地呈现出来的精彩内容。并表示后续会给我们多方位的支持与帮助。
+
+对标案例Benchmarking caseTeamLab 展览的变现模式相对多元。其营收方式包括版权授权费、展览门 票、赞助费、文创衍生品销售等收入。此外 ，还可以为第三方承制或联合开 发沉浸娱乐产品 ，同时兼具 C 端和 B 端创收的可能性。目前在中国 ，TeamLab 版权授权费在 600 万元左右 ，单个城市展期内 ，参 观人次在 30-50 万人次 ，收入在 6000 万左右 ，净利润在 3000 万元左右。2017年7月 TeamLab 抵达深圳 ，在为期5个月展出中 ，平均每日观展人次 达到 2667 人 ， 平均观看停留时长在 1.5-2 小时 ，合计吸引了 40 万人次观展 ， 其中 30% 来自香港。深圳展览项目前期投入近 3000 万元 ，最后营收 6000 万元(包括门票收入、赞助等其他收 入) ，客单价 150 元左右。
+信息来源 <长江证券研究所 >
+
+产品介绍OUR PRODUCTS-HWSHWS（ Hello World Show ）是由星怡全自主独立开发的创新型混合数字艺 术原创视听产品。定位 中华奇谭新演绎 的 Hello World 融合了巨屏视听秀 ，沉浸式数字艺术展陈与舞台演出、装置艺术、新中式电子音乐等多种市场接受度较高的艺术表达形式 ，是开发团队依托自身技术开发 、创意策划 、智能化生产工具 ，和多年积累的影视级视觉开发流程等多方面优势 ，构建出的大众与科技 ，艺术之间的对话平台。HWS (Hello World Show) is an innovative hybrid digital art audiovisual original product independently developed by Shanghai Xingyi Digital Technology Co., Ltd. HelloWorld integrates various highly accepted forms of artisticexpression, such as audiovisual shows, immersive digital art exhibitions and stage performances, installation art,music, etc. It is a dialogue platform between the public, technology, and art built by the development team based on their own technological development, creative planning, intelligent production tools, and years of accumulated visual development processes.
+ART DESIGN ABILITY
+
+HWS 在视觉标准，灯光，音乐，舞美，空间设计等方面，对标国际一线强视觉音乐品牌 Anyma ，并融入了中国传统文化特色元素。HWS faces various aspects such as visual standards, lighting, music, stage design, and spatial designAnyma, a leading international visual music brand, incorporates traditional Chinese cultureTransforming distinctive element
+ART DESING ABILITY
+
+AR/MR现场体验将主题内容装入可穿戴式设备，与观众互动，将人与场景完美融合。
+新中式电子音乐 — 自主原创带有东方神韵的电子音乐。
+虚实结合视觉内容与物理环境融为一体，增强现场沉浸感 超大屏视觉呈现巨物压迫感形成强大视觉奇观。
+
+秀中展通过装置艺术，数字光影，交互式体验结合打卡 区域，给观众带来更多新奇特的体验。
+AI 视听化空间设计，内容创作，视觉美术，AI与数字艺术家的完美融合，打破想象力的边界。
+自研声光电一体化控制中台 —— 最大程度优化灯光颜色指数（ CRI ），声压（ SPL及频率响应范围等关键参数）
+中华传统文化新演绎潮流创意以全新的形式演绎熟悉的故事，打造心跳梦幻之旅。
+
+Show强视觉现场秀作为演出的特色部分 ，输出活动主题理念 、价值观 ，建立传统文化与现代科技的融合氛围 ， 并将视听秀作为开幕式核心内容亮相，秀的元素 ，如角色、主视觉、音乐等可作为标志性主题元素贯穿嘉年华。
+Performance主题式舞台演出将邀请时下流量艺人、歌手、独立音乐人、 乐队、演出团体 ，以 Hello World主题元素 为基础 ，用科技包装的舞台美术，以及潮流 前卫的数字艺术，一同为观众带来极致的视听盛宴。
+Exhibition沉浸式数字艺术全原创数字艺术展，以沉浸式交互体验，装置，光影艺术等方式，提供给消费者更 加丰富 ，趣味的现场互动体验，满足打卡 ， 娱乐，传播等消费需求。
+
+习近平总书记在庆祝中国共产党成立100周年大会上的讲话指出，“坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合”。党的二十大报告明确提 出“坚持和发展马克思主义，必须同中华优秀传统文化相结合”。中华创世神话是中华优秀传统文化的重要组成部分，反映了我们民族的哲学和世界观，铸就了我们民族的基本 文化格局，更体现了我们民族文化的统一性、社会的整合性、思维的系统性、伦理的规范性，具有文明奠基的意义。
+党的十八大以来，习近平总书记多次讲述愚公移山神话，强调要弘扬愚公移山精神。他还特别重视发掘中华创世神话的时代内涵与精神价值 ，在第十三届全国人民代表大会第一 次会议上的讲话中，他指出 ：“在几千年历史长河中，中国人民始终心怀梦想、不懈追求 ，我们不仅形成了小康生活的理念 ，而且秉持天下为公的情怀 ，盘古开天、女娲补天、 伏羲画卦、神农尝草、夸父追日、精卫填海、愚公移山等我国古代神话深刻反映了中国人民勇于追求和实现梦想的执着精神。”中华优秀传统文化中蕴含的理想、道德与精神在中华创世神话中均有具象化的展示与生动的叙事传承 ，因此了解中华创世神话的形成过程 ，研究其价值 ，推动其传承与传播 ，对 于我们深刻理解、持续推进马克思主义基本原理与中华优秀传统文化相结合，具有重要的指导意义。
+项目背景 / Projectbackground
+中华创世神话对历史传承与当代研究价值的重要性
+
+首演 / 五彩石Premiere / Colorful stone“鸿蒙初开 ，天地混沌 ，中有巨人 ，名为盘古。”
+伏羲（用五彩石的能量创作历法与秩序）伏羲手执混沌几何 ，精算缔造秩序历法 ，灵环抖动， 臂膀生出，拨动轮盘算珠 ，预示着天地间科技道法 的诞生与传承「科技的惊奇」
+五行归一天地分离 ，阴阳共生 ，构成世界的五 行元素开始轮转 ，造就山川林原、烈 火金石。而最为精华的能量 ，则最终 汇聚为五彩之石。
+女娲（用五彩石创造生命与补天）光影斑斓间，生命之母女娲自天幕降临。 她在行云流水的姿态中，创造出生机盎然 的美丽图景。「生命的美丽」
+在一片迷雾中，盘古以幻影之躯挥舞板 斧 ，世界就此诞生。「自然的力量」
+盘古开天
+
+鹏游蝶梦“小女孩”拨开迷雾 ，在黑暗中与蝴蝶起舞。在躯体与灵韵的协奏中，她目睹着一片五彩
+万物皆灵（生命与科技汇聚成新型DNA ）生命不息 ，文明不止 ，悄然之间，人工智能正以汹涌澎湃的力量改变着一切。
+首演 / 五彩石Premiere / Colorful stone
+大地从远方升起。未来已来，人类将如何续写新世界的编年史？
+
+动线kinema
+
+2 0 1 9 黄金湾数字角色《 三 十而 已》 成为年度爆款 数字人 产品开发完 成
+《 姜 子牙 》《 青蛇劫起 》《 风起洛阳 》筹备进入虚拟 现实元宇宙领域 北京银行元宇宙升级Hello World 视听秀落地宁波大剧院AI 智能化生产流程搭建完毕
+多媒体科技艺术展项目HelloWorld视听秀升级与落地启动融资
+关于我们Development history
+正在......
+2017年启程
+2 0 2 2
+2 0 2 3
+
+电影票房排行榜前七名中，星怡作为主要视效公司参与完成了三部，分别是《流浪地球》《唐人街探案2》《哪吒之魔童降世》Amo ng the to p seve n mov ie box office ran ki ngs , Joy star as the mai n v is ual effects co m pany partic ipated i n the co m pletio n of th ree fil ms , name ly"Wande r i ng Earth ", "Detective Chi natow n 2", and " Nez ha' s De mo n Child Desce nds
+NO.1 流浪地球 （中国大陆） 热度：237
+NO.2 美人鱼 （中国大陆） 热度：237
+NO.3 唐人街探案2 （中国大陆） 热度：237
+NO.4 红海行动 （中国大陆） 热度：237
+NO.5 长津湖 （中国大陆） 热度：237
+NO.6 哪吒之魔童降世 （中国大陆） 热度：237
+NO.7 战狼2 （中国大陆） 热度：237
+过往成绩Achievement
+
+过往成绩Achievement
+参与完成的爆款 S 级头部项目多达十几部Participated in the completion of over a dozen popular S-level top projects
+
+代表奖项：上海国际广告奖-前瞻技术增强现实“入围奖” Shanghai international advertising award
+梅花创新奖 最佳前瞻技术营销创新奖 PBA award
+过往荣誉Honors
+
+HWSHello World Show
+中国神话录系列科技大展THE ANCIENT UNIVERSE:CHINESE MYTHOLOGY
+自有IP产品
+定制化服务
+业务模型 / 第一阶段 Business model / Stage 1
+交互式体验 Interactive experience 广告Advertisement创意视频 Creative videos视频包装 Videos DI 活动大屏 Event BS
+
+文化出海 ，举办自主IP大型 国际展览活动大型视听文旅项目 ，对标科切拉。数字娱乐院线， 目标三四线城市，加盟或直营，充分利用数字内容产品的可复制性，开发软硬件模 板式快速部署流程。
+业务模型 / 第二阶段 Business model / Stage 2
+定制化服务 自有IP产品
+高端创意服务国际一线品牌活动策划
+
+优秀的团队Market demand团队是成功的基石 ！我们能够共同努力、克服困难 ，实现公司的愿景和目标。
+Our team is the cornerstoneof a startup's success, as theycan work together toovercome difficulties andachieve the company's visionand goals.
+李子宁联合创始人 CEO总经理
+创意型三维数字技术领域领军人物，14年数字艺术及广告从业经验，国内知名C4D、AE、Maya等主流技术平台高级技术讲师；张艺谋导演“归来三峡”大型秀演数字图像设计主创；2019年世园会开幕式数字图像设计与服务团队主创；曾参与多部国内外优秀影视综作品的制作，具备大体量项目的管理及交付能力，可统筹协调导演、美术、演员、舞美等跨工种的团队人员进行协作。
+李 亮联合创始人 战略/供应链
+中国电影家协会会员，中国视觉艺术创意孵化 及视觉艺术制作技术研发先行者；Hello World Show 与上古宇宙项目发起者 2023 唤·觉 视听现场秀总策划曾负责近百部知名影视作品的视觉创意与执行。 拥有强大的国内外创意产业资源及整合能力。 诺华视创、上海星怡等多个视效品牌创始人。
+范 琳创始人
+人民大学社会学硕士，星怡创始人曾任中国传媒大学影视学院教师文化中国旗下 中联同达 有限公司总经理，集团总监。在文化领域具备资深的行业地位与丰富的 行业资源，能够为团队整合到专业的社会性资源，操盘团队内容项目的商业化运作 和市场化拓展。
+
+左 北 · 高级创意总监真名闫恒，中国电影高新技术委员会成员。资深影视后期制作讲师。数字镶嵌艺术家。15年影视广告行业从业经验，先后就职于水晶石、pixomondo、VHQ、华 强方特等国内外知名数字内容供应商，参与制作大小项目60+。具备专业级别的数字艺术造诣，为国内外多部影视综作品、线下展览、线下 舞台剧、音乐剧等进行艺术指导和创作支援。
+吴雨晴 · 展览部负责人曾任K11美使馆部经理、今日美术馆展览部总监、uart space主理人一职，先后参与大型展览如宫崎骏与吉卜力的世界、第五届王式廓奖:中国当代青年艺术家展、Abc艺术书展-2021 BEIJING、爱的艺术——全球影像艺术大展等40余个展览项目
+陈贺强 · 研发总监XR开发人员，Python全栈工程师。精通xr-frame小程序AR ，大空间AR效果 开发。Quest/PICO/VisionPro头显MR效果研发。2023~2024 参与并完成“科学家咖啡”“ 中细软广场”大空间结合微信小 程序AR项目 ；“长岛游轮游戏AR”“烟台山AR图书”等 xr-frame AR项目 能够根据需求 ，定制化研发相应的内容产品，服务整体的内容创作团队 ，落 地更好的内容作品。
+张伟 · 技术总监国内前沿影视技术研发 ，擅长于 VICON CARA、Dynamixyz 表情捕捉系统 、Faceware 等多维度影视应用技术，自研开发多项基于UE4、UE5、Unity 的影视制作应用插件、软件。曾参与《非诚勿扰3》、《四海》、《狐妖小红 娘》等多部院线级头部作品。影视技术领域专家，资深影视技术行业从业者，能够根据团队的艺术创作需 求提供过硬的技术落地支持 ，是团队“让技术服务艺术”价值观的最强保障。
+吕春潮 · 营销总监北京师范大学新闻传播学院特聘讲师，资深新媒体人 ；曾就职于国内头部互联网内容分发平台、抖音头部MCN公司。长于社交化媒 体、分享类富媒体的全阶段运营 ，先后打造过多个百万级账号 ，对于内容孵 化、内容运营、有针对性的内容渠道分发有着丰富经验。资源涵盖微博、微 信公众号信息类，抖音、快手短视频类，爱优腾芒长视频类、小红书、知乎 分享类等主流全媒体。芒果TV影视综宣发策略执行人。
+冯彦博 · 原画设计总监国内一线原画设计师、影视概念设计师，从业十余年，专业横跨游戏、动画 、电影、剧集 ，集多元风格于一身 ，是美术领域少有的复合型人才。曾参与 《流浪地球》、《流浪地球2》、《囧妈》等多部院线级作品的原创概念设计 , 担任《君子盟》、《风起洛阳》等多部作品概念设计总监职务。能够为团队提供极致性价比的美术落地方案 ，协调美术、创意、内容等多领 域部门 ，实现跨部门的高效衔接。
+
+邹超越· 动画总监国内资深动画师，影视剧制作总监，十年动画制作设计经验 ；主要作品：《唐人街探案2》《大话西游3》《古剑奇谭2》《与君初相识》 《铁道飞虎》《九州缥缈录》《灵域》等。为团队提供可落地的动画支持 ，讲抽象的艺术创意 ，落地成为具象化的动画 美术，让整体的内容作品具备更高的艺术造诣与观看体验。
+阿 德· 音乐总监伦敦 · 威斯敏斯特大学 声音制作硕士伦敦 · 现代音乐中心 音乐演奏与制作 学士曾与万亿、叶甫纳、苟瀚中等多名艺术家合作，代表作品：《功夫》《琥珀》《月之子》等。具备扎实的音乐功底和音乐创造力，为团队提供音乐领域的专业性支持。
+钟 港 · 原创美术总监国内资深影视美术概念设计师，影视剧视效总监，10年美术概念设计经验 ； 《囧妈》《三体》《与君初相识》《斗破苍穹》《九州缥缈录》等影视综作 品的设计和特效制作工作 ；2020年与MDI合作设计珠海横琴中医博物馆 ，担任效果图设计组组长； 2021年与参与上海天文馆物馆火星官区 ，担任效果图设计组组长；
+沈冰磊· 演出策划总监星巢演音公司COO ，兼任宋庆龄基金儿童教育音乐项目总监，主导艺术提升 计划实施。曾主导完成新裤子、痛仰、丢火车、麻油叶跨年、Bridge、杭盖、 陈鸿宇等知名音乐人近200场演出。线下演出行业专家级别，具备从演出策划、现场统筹、制片对接、落地把控 的全方位能力，是演出类项目的能够成功举办的核心保障性人员。
+
+digital humanism, based on artistic innovation and technological applications,promoting interdisciplinary and diversified cooperation, and committed to creating an international art stage.
+构建科技，艺术与大众之间的对话平台，倡导数字人文主义，以艺术创新和科技应用为基础，推动跨领域多元合作，致力于打造国际化艺术舞台。Building a dialogue platform between technology, art, and the public, advocating
+
+案例分享：Moment factory 的历史可以追溯到2004年，创始人迪安贝蒂亚斯（ Dany Béthizy）与合伙人肖恩伊瓦尔（ Jean- Sébastien Iwar）把 Moment Factory 建立为一家室内视觉团队。它的最初目的是给加拿大的舞台演出 ，音乐会 ，展览等活动提供灯光和视觉效果。
+随着公司迅速发展，Moment Factory 开始转向不同类型的项目：从灯光和表演设计到整体活动总计，到活动空间布置 ，到多媒体展示 和娱乐体验，甚至视觉艺术展示 ，创新科技的应用等等。如今 MF 已经发展到 400 多名员工 ，并在巴黎 ，东京和纽约市设有办事处。 自成立以来 ，创造了450多个独特的应用场景。
+案例分享Case sharing

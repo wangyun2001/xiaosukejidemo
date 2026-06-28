@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业邮箱 - 华为Mate80Pro模拟器</title>
+<style>
+/* ==================== Reset & Base ==================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, 'PingFang SC', 'HarmonyOS Sans SC', 'Helvetica Neue', sans-serif;
+  background: #1a1a2e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #e0e0e0;
+}
+:root {
+  --phone-w: 393px;
+  --phone-h: 852px;
+  --frame-radius: 52px;
+  --screen-radius: 44px;
+  --statusbar-h: 54px;
+  --navbar-h: 34px;
+  --safe-top: 60px;
+  --safe-bottom: 40px;
+  --primary: #e2231a;
+  --primary-dark: #c41f17;
+  --bg: #f5f5f7;
+  --card: #ffffff;
+  --text: #1a1a1a;
+  --text2: #666;
+  --text3: #999;
+  --border: #e8e8e8;
+  --sidebar-w: 72px;
+}
+
+/* ==================== Page Layout ==================== */
+.page { display: flex; gap: 48px; align-items: center; justify-content: center; height: 100vh; }
+.controls-panel {
+  display: flex; flex-direction: column; gap: 16px;
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 32px 28px;
+  min-width: 280px;
+}
+.controls-panel h3 { color: #fff; font-size: 14px; opacity: 0.6; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+.controls-panel .brand { font-size: 20px; color: #fff; font-weight: 700; margin-bottom: 12px; }
+.account-btn {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: all 0.25s;
+  color: #e0e0e0;
+}
+.account-btn:hover { background: rgba(226,35,26,0.15); border-color: rgba(226,35,26,0.4); }
+.account-btn.active { background: rgba(226,35,26,0.2); border-color: var(--primary); box-shadow: 0 0 20px rgba(226,35,26,0.15); }
+.account-btn .avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 600; color: #fff; flex-shrink: 0;
+}
+.account-btn .info { text-align: left; flex: 1; }
+.account-btn .name { font-size: 14px; font-weight: 600; }
+.account-btn .email { font-size: 11px; opacity: 0.5; margin-top: 2px; }
+.account-btn .badge {
+  background: var(--primary); color: #fff;
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 10px;
+  flex-shrink: 0;
+}
+
+/* ==================== Phone Frame ==================== */
+.phone {
+  position: relative;
+  width: var(--phone-w); height: var(--phone-h);
+  background: #111;
+  border-radius: var(--frame-radius);
+  padding: 12px;
+  box-shadow:
+    0 0 0 2px #333,
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.08);
+  flex-shrink: 0;
+}
+.phone-screen {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  border-radius: var(--screen-radius);
+  overflow: hidden;
+  position: relative;
+  display: flex; flex-direction: column;
+}
+
+/* ==================== Status Bar ==================== */
+.statusbar {
+  height: var(--statusbar-h);
+  background: var(--primary);
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 8px;
+  font-size: 13px; font-weight: 600;
+  color: #fff;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 10;
+}
+.statusbar::after {
+  content: '';
+  position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 12px;
+  background: #111; border-radius: 50%;
+  box-shadow: 0 0 0 2px #222;
+}
+.statusbar .time { font-size: 14px; }
+.statusbar .icons { display: flex; gap: 5px; align-items: center; font-size: 12px; }
+.statusbar .icons svg { width: 16px; height: 16px; fill: #fff; }
+
+/* ==================== Email App Header ==================== */
+.app-header {
+  background: var(--primary);
+  padding: 0 16px 14px;
+  flex-shrink: 0;
+}
+.app-header-row {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.app-header h1 { font-size: 22px; font-weight: 700; color: #fff; }
+.header-actions { display: flex; gap: 12px; align-items: center; }
+.header-actions button {
+  background: none; border: none; color: #fff; cursor: pointer;
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.header-actions button:hover { background: rgba(255,255,255,0.15); }
+.header-actions button svg { width: 20px; height: 20px; }
+
+/* ==================== Tab Bar ==================== */
+.tab-bar {
+  display: flex;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  padding: 0 8px;
+  flex-shrink: 0;
+}
+.tab-item {
+  flex: 1; text-align: center;
+  padding: 10px 0 8px;
+  font-size: 13px; color: var(--text2);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  position: relative;
+}
+.tab-item.active { color: var(--primary); font-weight: 600; border-bottom-color: var(--primary); }
+.tab-item .dot {
+  position: absolute; top: 6px; right: 20%;
+  width: 8px; height: 8px;
+  background: var(--primary); border-radius: 50%;
+}
+
+/* ==================== Filter Chips ==================== */
+.filter-row {
+  display: flex; gap: 8px; padding: 12px 16px 4px;
+  overflow-x: auto; flex-shrink: 0;
+  background: var(--card);
+}
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-chip {
+  padding: 5px 14px; border-radius: 16px;
+  font-size: 12px; white-space: nowrap;
+  border: 1px solid var(--border);
+  background: #fff; color: var(--text2);
+  cursor: pointer; transition: all 0.2s;
+}
+.filter-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+/* ==================== Email List ==================== */
+.email-list {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg);
+  -webkit-overflow-scrolling: touch;
+}
+.email-list::-webkit-scrollbar { width: 0; }
+
+.email-item {
+  display: flex; gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+}
+.email-item:active { background: #f0f0f0; }
+.email-item.unread .email-sender { font-weight: 700; color: var(--text); }
+.email-item.unread .email-subject { font-weight: 600; color: var(--text); }
+.email-item.unread::before {
+  content: '';
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px;
+  background: var(--primary); border-radius: 50%;
+}
+
+.email-avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 600; color: #fff;
+  flex-shrink: 0; margin-top: 2px;
+}
+.email-body { flex: 1; min-width: 0; }
+.email-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 3px; }
+.email-sender { font-size: 14px; color: var(--text); font-weight: 500; }
+.email-time { font-size: 11px; color: var(--text3); flex-shrink: 0; margin-left: 8px; }
+.email-subject { font-size: 13px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; }
+.email-preview { font-size: 12px; color: var(--text3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.email-tags { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.email-tag {
+  font-size: 10px; padding: 2px 8px; border-radius: 4px;
+  font-weight: 500;
+}
+.email-tag.urgent { background: #fff0f0; color: #e2231a; }
+.email-tag.high { background: #fff7e6; color: #fa8c16; }
+.email-tag.normal { background: #e6f7ff; color: #1890ff; }
+.email-tag.new { background: #f6ffed; color: #52c41a; }
+.email-tag.pending { background: #f9f0ff; color: #722ed1; }
+.email-tag.score { background: #e6fffb; color: #13c2c2; }
+
+/* ==================== Detail View ==================== */
+.detail-view {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  z-index: 20;
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.detail-view.show { transform: translateX(0); }
+.detail-header {
+  background: var(--primary);
+  padding: var(--statusbar-h) 16px 14px;
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.detail-back {
+  background: none; border: none; color: #fff;
+  cursor: pointer; display: flex; align-items: center;
+  font-size: 14px; gap: 4px;
+}
+.detail-back svg { width: 20px; height: 20px; }
+.detail-header h2 { font-size: 17px; font-weight: 600; color: #fff; flex: 1; }
+.detail-content {
+  flex: 1; overflow-y: auto; padding: 16px;
+  -webkit-overflow-scrolling: touch;
+}
+.detail-sender-block {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.detail-sender-avatar {
+  width: 48px; height: 48px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 600; color: #fff;
+}
+.detail-sender-info { flex: 1; }
+.detail-sender-info .name { font-size: 15px; font-weight: 600; }
+.detail-sender-info .email { font-size: 12px; color: var(--text3); }
+.detail-sender-info .dept { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.detail-meta { font-size: 11px; color: var(--text3); text-align: right; }
+
+.detail-subject {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.detail-subject h3 { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.4; margin-bottom: 8px; }
+.detail-subject .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.detail-body {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+.detail-body p { margin-bottom: 10px; }
+.detail-body .highlight { color: var(--primary); font-weight: 600; }
+.detail-body .info-row { display: flex; gap: 8px; padding: 6px 0; border-bottom: 1px solid #f0f0f0; }
+.detail-body .info-label { color: var(--text3); min-width: 80px; font-size: 13px; }
+.detail-body .info-value { font-weight: 500; font-size: 13px; }
+
+.detail-actions {
+  display: flex; gap: 10px; padding: 12px 0;
+}
+.detail-btn {
+  flex: 1; padding: 12px; border-radius: 12px;
+  font-size: 14px; font-weight: 600;
+  border: none; cursor: pointer; transition: all 0.2s;
+  text-align: center;
+}
+.detail-btn.primary { background: var(--primary); color: #fff; }
+.detail-btn.primary:hover { background: var(--primary-dark); }
+.detail-btn.secondary { background: #f0f0f0; color: var(--text); }
+.detail-btn.secondary:hover { background: #e0e0e0; }
+
+/* ==================== Account Switcher Modal ==================== */
+.modal-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 30;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.modal-overlay.show { display: flex; }
+.modal-sheet {
+  background: var(--card);
+  border-radius: 20px 20px 0 0;
+  width: 100%;
+  max-height: 70%;
+  padding: 20px 16px 32px;
+  transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.modal-overlay.show .modal-sheet { transform: translateY(0); }
+.modal-handle {
+  width: 36px; height: 4px;
+  background: #ddd; border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-sheet h3 { font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 16px; }
+.modal-account {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.modal-account:active { background: #f5f5f5; }
+.modal-account.selected { background: #fff0f0; border: 1px solid rgba(226,35,26,0.3); }
+.modal-account .avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 600; color: #fff;
+}
+.modal-account .info { flex: 1; }
+.modal-account .name { font-size: 15px; font-weight: 600; }
+.modal-account .email { font-size: 12px; color: var(--text3); }
+.modal-account .role { font-size: 11px; color: var(--text2); }
+.modal-account .check { color: var(--primary); font-size: 18px; font-weight: 700; }
+
+/* ==================== Toast ==================== */
+.toast {
+  position: absolute; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  background: rgba(0,0,0,0.8); color: #fff;
+  padding: 10px 24px; border-radius: 20px;
+  font-size: 13px; z-index: 50;
+  opacity: 0; transition: all 0.3s;
+  pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==================== Bottom Nav ==================== */
+.bottom-nav {
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 6px 0 var(--navbar-h);
+  flex-shrink: 0;
+}
+.nav-item {
+  flex: 1; text-align: center; padding: 4px 0;
+  font-size: 10px; color: var(--text3);
+  cursor: pointer; transition: color 0.2s;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.nav-item.active { color: var(--primary); }
+.nav-item svg { width: 22px; height: 22px; }
+
+/* ==================== Gesture Bar ==================== */
+.gesture-bar {
+  position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+  width: 140px; height: 5px;
+  background: #000; border-radius: 3px;
+  opacity: 0.2;
+  z-index: 5;
+}
+
+/* ==================== Search Panel ==================== */
+.search-panel {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg);
+  z-index: 25;
+  display: flex; flex-direction: column;
+  transform: translateY(-100%);
+  transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.search-panel.show { transform: translateY(0); }
+.search-topbar {
+  background: var(--primary);
+  padding: var(--statusbar-h) 12px 12px;
+  display: flex; align-items: center; gap: 10px;
+  flex-shrink: 0;
+}
+.search-topbar .back-btn {
+  background: none; border: none; color: #fff;
+  cursor: pointer; display: flex; align-items: center;
+  flex-shrink: 0;
+}
+.search-topbar .back-btn svg { width: 22px; height: 22px; }
+.search-input-wrap {
+  flex: 1; position: relative; display: flex; align-items: center;
+  background: rgba(255,255,255,0.2); border-radius: 10px;
+  padding: 0 12px; height: 38px;
+}
+.search-input-wrap svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.7); flex-shrink: 0; margin-right: 8px; }
+.search-input-wrap input {
+  flex: 1; border: none; outline: none;
+  background: none; color: #fff; font-size: 15px;
+  caret-color: #fff;
+}
+.search-input-wrap input::placeholder { color: rgba(255,255,255,0.5); }
+.search-input-wrap .clear-btn {
+  background: none; border: none; color: rgba(255,255,255,0.6);
+  cursor: pointer; font-size: 18px; line-height: 1;
+  display: none; padding: 0 2px;
+}
+.search-input-wrap .clear-btn.show { display: block; }
+.search-submit-btn {
+  background: rgba(255,255,255,0.2); border: none;
+  color: #fff; font-size: 14px; font-weight: 600;
+  padding: 6px 14px; border-radius: 8px;
+  cursor: pointer; flex-shrink: 0; transition: background 0.2s;
+}
+.search-submit-btn:hover { background: rgba(255,255,255,0.3); }
+
+.search-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* Quick search tags */
+.search-section-title {
+  font-size: 12px; color: var(--text3); font-weight: 600;
+  padding: 14px 16px 8px; letter-spacing: 1px;
+}
+.search-quick-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 0 16px 12px;
+}
+.search-quick-tag {
+  padding: 7px 16px; border-radius: 20px;
+  font-size: 13px; background: var(--card);
+  border: 1px solid var(--border); color: var(--text);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.search-quick-tag:hover { border-color: var(--primary); color: var(--primary); background: #fff0f0; }
+.search-quick-tag .icon { font-size: 14px; }
+
+/* Search history */
+.search-history-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 4px 16px 8px;
+}
+.search-history-header span { font-size: 12px; color: var(--text3); font-weight: 600; letter-spacing: 1px; }
+.search-history-header button {
+  background: none; border: none; color: var(--primary); font-size: 12px;
+  cursor: pointer;
+}
+.search-history-list { padding: 0 16px; }
+.search-history-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px; color: var(--text2); cursor: pointer;
+}
+.search-history-item:hover { color: var(--primary); }
+.search-history-item svg { width: 14px; height: 14px; fill: var(--text3); flex-shrink: 0; }
+
+/* Search results */
+.search-results-header {
+  padding: 12px 16px 8px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.search-results-header .count { font-size: 13px; color: var(--text2); }
+.search-results-header .count b { color: var(--primary); }
+.search-results-header .scope {
+  font-size: 11px; color: var(--text3); background: #f5f5f5;
+  padding: 3px 10px; border-radius: 10px;
+}
+.search-result-item {
+  display: flex; gap: 12px;
+  padding: 14px 16px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.15s;
+}
+.search-result-item:active { background: #f0f0f0; }
+.search-result-item .email-avatar { width: 40px; height: 40px; font-size: 14px; }
+.search-result-item .account-badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 4px;
+  background: #f0f0f0; color: var(--text3); margin-top: 4px;
+  display: inline-block;
+}
+.search-highlight { background: #fff3cd; border-radius: 2px; padding: 0 1px; font-weight: 600; }
+
+.search-empty {
+  text-align: center; padding: 60px 20px; color: #999;
+}
+.search-empty .icon { font-size: 48px; margin-bottom: 12px; }
+.search-empty .tip { font-size: 13px; margin-top: 4px; }
+
+/* ==================== Attachments ==================== */
+.detail-attachments {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+.detail-attachments-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.detail-attachments-title {
+  font-size: 14px; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; gap: 6px;
+}
+.detail-attachments-count {
+  font-size: 12px; color: var(--text3);
+  background: #f5f5f7; padding: 2px 10px; border-radius: 10px;
+}
+.attachment-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #fafafa;
+}
+.attachment-item:active { background: #f0f0f0; }
+.attachment-item:hover { border-color: var(--primary); background: #fff8f8; }
+.attachment-item:last-child { margin-bottom: 0; }
+.attachment-icon {
+  width: 42px; height: 42px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.attachment-icon.pdf { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+.attachment-icon.excel { background: linear-gradient(135deg, #1d6f42, #0f5132); }
+.attachment-icon.word { background: linear-gradient(135deg, #2b579a, #1e3a6f); }
+.attachment-icon.zip { background: linear-gradient(135deg, #f39c12, #d68910); }
+.attachment-icon.image { background: linear-gradient(135deg, #9b59b6, #6c3483); }
+.attachment-icon.default { background: linear-gradient(135deg, #7f8c8d, #515a5a); }
+.attachment-info { flex: 1; min-width: 0; }
+.attachment-name {
+  font-size: 13px; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+.attachment-meta {
+  font-size: 11px; color: var(--text3);
+  display: flex; align-items: center; gap: 8px;
+}
+.attachment-meta .dot {
+  width: 3px; height: 3px; background: var(--text3); border-radius: 50%;
+}
+.attachment-download {
+  background: none; border: none; color: var(--primary);
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: background 0.2s;
+}
+.attachment-download:hover { background: rgba(226,35,26,0.1); }
+.attachment-download svg { width: 20px; height: 20px; }
+
+/* ==================== Detail Action Bar ==================== */
+.detail-actionbar {
+  display: flex; align-items: center;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 8px 4px;
+  flex-shrink: 0;
+  gap: 2px;
+}
+.action-icon-btn {
+  flex: 1;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 3px;
+  background: none; border: none;
+  padding: 8px 4px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 11px;
+  border-radius: 10px;
+  transition: all 0.15s;
+  position: relative;
+}
+.action-icon-btn:active { background: #f0f0f0; }
+.action-icon-btn:hover { color: var(--primary); }
+.action-icon-btn svg { width: 22px; height: 22px; }
+.action-icon-btn.danger:hover { color: var(--primary); }
+.action-icon-btn.primary { color: var(--primary); }
+
+/* More menu popover */
+.more-menu-overlay {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 40;
+  display: none;
+  align-items: flex-end;
+}
+.more-menu-overlay.show { display: flex; }
+.more-menu {
+  background: var(--card);
+  border-radius: 16px 16px 0 0;
+  width: 100%;
+  padding: 8px 0 calc(var(--navbar-h) + 8px);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.25,0.1,0.25,1);
+}
+.more-menu-overlay.show .more-menu { transform: translateY(0); }
+.more-menu-handle {
+  width: 36px; height: 4px;
+  background: #ddd; border-radius: 2px;
+  margin: 8px auto 12px;
+}
+.more-menu-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-size: 15px; color: var(--text);
+  transition: background 0.15s;
+}
+.more-menu-item:active { background: #f5f5f5; }
+.more-menu-item svg { width: 22px; height: 22px; color: var(--text2); flex-shrink: 0; }
+.more-menu-item .label { flex: 1; }
+.more-menu-item .arrow { color: var(--text3); font-size: 18px; }
+.more-menu-divider { height: 8px; background: #f5f5f7; margin: 4px 0; }
+.more-menu-item.cancel { justify-content: center; color: var(--text2); font-weight: 500; }
+.more-menu-item.cancel:active { background: #f0f0f0; }
+
+/* ==================== Loading ==================== */
+.loading-dots {
+  display: flex; gap: 6px; justify-content: center; padding: 40px 0;
+}
+.loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--primary); opacity: 0.3;
+  animation: dotPulse 1.2s infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ==================== Responsive ==================== */
+@media (max-height: 960px) {
+  :root { --phone-h: 780px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- Left: Account Switch Panel -->
+  <div class="controls-panel">
+    <div class="brand">智能招投标Agent</div>
+    <h3>切换账户</h3>
+    <div id="accountButtons"></div>
+    <div style="margin-top:8px; padding-top:16px; border-top:1px solid rgba(255,255,255,0.1);">
+      <h3 style="font-size:11px; opacity:0.4; margin-bottom:8px;">商机统计</h3>
+      <div id="statsArea" style="font-size:13px; line-height:2; color:rgba(255,255,255,0.6);"></div>
+    </div>
+  </div>
+
+  <!-- Right: Phone -->
+  <div class="phone">
+    <div class="phone-screen" id="phoneScreen">
+      <!-- Status Bar -->
+      <div class="statusbar">
+        <span class="time" id="statusTime">09:41</span>
+        <span class="icons">
+          <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM13 18h-2v-2h2v2zm0-4h-2V9h2v5z"/></svg>
+        </span>
+      </div>
+
+      <!-- App Header -->
+      <div class="app-header" id="appHeader">
+        <div class="app-header-row">
+          <h1>企业邮箱</h1>
+          <div class="header-actions">
+            <button title="搜索" onclick="toggleSearch()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </button>
+            <button title="更多" onclick="toggleAccountModal()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="12" cy="19" r="1"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Bar -->
+      <div class="tab-bar" id="tabBar">
+        <div class="tab-item active" onclick="switchTab(this, 'inbox')">收件箱<span class="dot"></span></div>
+        <div class="tab-item" onclick="switchTab(this, 'opportunities')">商机</div>
+        <div class="tab-item" onclick="switchTab(this, 'starred')">星标</div>
+        <div class="tab-item" onclick="switchTab(this, 'all')">全部</div>
+      </div>
+
+      <!-- Filter Chips -->
+      <div class="filter-row" id="filterRow">
+        <div class="filter-chip active" onclick="filterEmails(this, 'all')">全部</div>
+        <div class="filter-chip" onclick="filterEmails(this, 'urgent')">紧急</div>
+        <div class="filter-chip" onclick="filterEmails(this, 'new')">新增</div>
+        <div class="filter-chip" onclick="filterEmails(this, 'pending')">待处理</div>
+        <div class="filter-chip" onclick="filterEmails(this, 'high')">高分</div>
+      </div>
+
+      <!-- Email List -->
+      <div class="email-list" id="emailList"></div>
+
+      <!-- Bottom Nav -->
+      <div class="bottom-nav">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          邮箱
+        </div>
+        <div class="nav-item" onclick="showToast('商机看板')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+          商机
+        </div>
+        <div class="nav-item" onclick="showToast('AI助手')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.07A7.001 7.001 0 0 1 7.07 19H6a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2zM9.5 14a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm5 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>
+          AI助手
+        </div>
+        <div class="nav-item" onclick="toggleAccountModal()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          我的
+        </div>
+      </div>
+
+      <!-- Search Panel -->
+      <div class="search-panel" id="searchPanel">
+        <div class="search-topbar">
+          <button class="back-btn" onclick="closeSearch()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <input type="text" id="searchInput" placeholder="搜索邮件、企业名称、项目关键词..."
+                   oninput="onSearchInput(this.value)" onkeydown="if(event.key==='Enter')execSearch()">
+            <button class="clear-btn" id="searchClearBtn" onclick="clearSearchInput()">×</button>
+          </div>
+          <button class="search-submit-btn" onclick="execSearch()">搜索</button>
+        </div>
+        <div class="search-body" id="searchBody"></div>
+      </div>
+
+      <!-- Detail View -->
+      <div class="detail-view" id="detailView">
+        <div class="detail-header">
+          <button class="detail-back" onclick="closeDetail()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg>
+            返回
+          </button>
+          <h2>邮件详情</h2>
+        </div>
+        <div class="detail-content" id="detailContent"></div>
+        <div class="detail-actionbar" id="detailActionBar"></div>
+        <div class="more-menu-overlay" id="moreMenuOverlay" onclick="closeMoreMenu(event)">
+          <div class="more-menu" id="moreMenu" onclick="event.stopPropagation()"></div>
+        </div>
+      </div>
+
+      <!-- Account Switch Modal -->
+      <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+        <div class="modal-sheet" onclick="event.stopPropagation()">
+          <div class="modal-handle"></div>
+          <h3>切换账户</h3>
+          <div id="modalAccounts"></div>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"></div>
+
+      <!-- Gesture Bar -->
+      <div class="gesture-bar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== Data ====================
+const ACCOUNTS = [
+  {
+    id: 'zhangchenyu',
+    name: '张晨宇',
+    email: 'zhangchenyu@autobid.cn',
+    role: '销售总监 · 销售部',
+    color: '#e2231a',
+    emails: [
+      {
+        sender: '吉利汽车招标平台',
+        senderEmail: 'aftersales-digital@geely.com',
+        senderDept: '吉利汽车集团有限公司 · 售后服务数字化部',
+        time: '今天 10:35',
+        subject: '【已发送】吉利汽车售后智能维修系统采购项目 · 能力介绍回执',
+        preview: '项目编号 GEELY-2026-0682，预算 530 万元，已发送能力介绍并预约售前讲解...',
+        tags: [{text:'已发送',cls:'new'},{text:'A级',cls:'score'},{text:'已联系',cls:'normal'}],
+        unread: true,
+        body: `<p>张晨宇 总监，您好：</p>
+<p>您已于今日 10:35 向<span class="highlight">吉利汽车集团有限公司 · 售后服务数字化部</span>发送能力介绍邮件，对方系统已签收。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">GEELY-2026-0682</span></div>
+<div class="info-row"><span class="info-label">项目名称</span><span class="info-value">吉利汽车售后智能维修系统采购项目</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 530 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-07-09</span></div>
+<div class="info-row"><span class="info-label">资质要求</span><span class="info-value">近三年售后数字化项目 + ISO 9001</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">82 / 100 (A级)</span></div>
+<div class="info-row"><span class="info-label">竞争对手</span><span class="info-value">东软集团 / 中科创达 / 德赛西威</span></div>
+</div>
+<p><strong>AI建议：</strong>继续推进售前讲解，建议安排顾问参与 7 月 18 日现场演示。</p>
+<p style="font-size:12px;color:#999;">—— 商机雷达 · 邮件回执自动归档</p>`,
+      },
+      {
+        sender: '理想汽车供应商系统',
+        senderEmail: 'parts-procurement@lixiang.com',
+        senderDept: '北京车和家信息技术有限公司 · 售后供应链部',
+        time: '今天 09:48',
+        subject: '理想汽车售后零部件智能管理项目招标通知',
+        preview: '项目编号 LIAUTO-2026-0698，预算 580 万元，2026-06-29 报名截止...',
+        tags: [{text:'紧急',cls:'urgent'},{text:'A级',cls:'high'}],
+        unread: true,
+        body: `<p>张晨宇 总监，您好：</p>
+<p>现通知贵司参加<span class="highlight">理想汽车售后零部件智能管理项目</span>投标。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">LIAUTO-2026-0698</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 580 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-29</span></div>
+<div class="info-row"><span class="info-label">现场答辩</span><span class="info-value">2026-07-08</span></div>
+<div class="info-row"><span class="info-label">资质要求</span><span class="info-value">汽车零部件供应链项目案例 + 算法团队</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">88 / 100 (A级)</span></div>
+</div>
+<p>请立即组建答辩团队，准备针对理想售后场景的方案。竞争对手：鼎捷软件、汉得信息。</p>`,
+      },
+      {
+        sender: '比亚迪供应商门户',
+        senderEmail: 'aftersales-ai@byd.com',
+        senderDept: '比亚迪汽车工业有限公司 · 售后服务数字化中心',
+        time: '昨天 18:20',
+        subject: '【今日截止】比亚迪售后AI智能客服系统升级项目',
+        preview: '项目编号 BYD-2026-0827，预算 450 万元，距截止时间不足 24 小时...',
+        tags: [{text:'紧急',cls:'urgent'},{text:'A级',cls:'score'}],
+        unread: true,
+        body: `<p>张晨宇 总监：</p>
+<p><span class="highlight">比亚迪售后AI智能客服系统升级项目</span>今日截止，请立即处理。</p>
+<div style="background:#fff7e6;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #ffd591;">
+<p style="text-align:center;margin-bottom:8px;">⏰ 距报名截止仅剩 <span style="color:#fa8c16;font-size:20px;font-weight:700;">不足 24 小时</span></p>
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">BYD-2026-0827</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value">¥ 450 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-27</span></div>
+<div class="info-row"><span class="info-label">技术要求</span><span class="info-value">多轮对话理解 ≥ 92%</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">89 / 100 (A级)</span></div>
+</div>
+<p><strong>AI建议：</strong>立即指派销售总监及售前顾问，2小时内完成报名材料提交。</p>`,
+      },
+      {
+        sender: '商机AI助手',
+        senderEmail: 'ai-agent@autobid.cn',
+        senderDept: '智能招投标Agent · 系统通知',
+        time: '今天 08:50',
+        subject: '商机评分更新：理想售后零部件项目升至 88 分（A级）',
+        preview: '经AI综合评估，零部件智能管理是公司优势赛道，建议优先投入资源...',
+        tags: [{text:'新增',cls:'new'},{text:'评分88',cls:'score'}],
+        unread: true,
+        body: `<p>商机评分通知：</p>
+<p><span class="highlight">理想汽车售后零部件智能管理项目</span>经AI Agent综合评估。</p>
+<div style="background:#f0fff4;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #b7eb8f;">
+<p style="font-size:24px;font-weight:700;color:#52c41a;text-align:center;margin-bottom:8px;">综合评分：88 / 100</p>
+<div class="info-row"><span class="info-label">业务范围匹配</span><span class="info-value">92/100</span></div>
+<div class="info-row"><span class="info-label">行业匹配</span><span class="info-value">93/100</span></div>
+<div class="info-row"><span class="info-label">公司资质匹配</span><span class="info-value">86/100</span></div>
+<div class="info-row"><span class="info-label">预算匹配</span><span class="info-value">90/100</span></div>
+<div class="info-row"><span class="info-label">区域匹配</span><span class="info-value">89/100</span></div>
+<div class="info-row"><span class="info-label">截止时间</span><span class="info-value">75/100</span></div>
+</div>
+<p><strong>匹配理由：</strong>零部件智能管理是公司优势赛道、已有理想合作基础、北京交付资源充足。</p>`,
+      },
+    ]
+  },
+  {
+    id: 'lisiyuan',
+    name: '李思远',
+    email: 'lisiyuan@autobid.cn',
+    role: '华东区销售经理 · 销售部',
+    color: '#722ed1',
+    emails: [
+      {
+        sender: '蔚来汽车采购平台',
+        senderEmail: 'service-procurement@nio.com',
+        senderDept: '上海蔚来汽车有限公司 · 用户服务部',
+        time: '昨天 14:20',
+        subject: '【已发送】蔚来汽车售后服务知识库建设项目 · 售前讲解回执',
+        preview: '项目编号 NIO-2026-0712，预算 320 万元，已发送售前讲解资料并准备图谱样例...',
+        tags: [{text:'已发送',cls:'new'},{text:'A级',cls:'score'},{text:'已联系',cls:'normal'}],
+        unread: true,
+        body: `<p>李思远 经理，您好：</p>
+<p>您已于昨日 14:20 向<span class="highlight">上海蔚来汽车有限公司 · 用户服务部</span>发送售前讲解资料，对方已确认接收并安排 7 月 6 日方案讲解。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">NIO-2026-0712</span></div>
+<div class="info-row"><span class="info-label">项目名称</span><span class="info-value">蔚来汽车售后服务知识库建设项目</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 320 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-28</span></div>
+<div class="info-row"><span class="info-label">方案讲解</span><span class="info-value">2026-07-06</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">84 / 100 (A级)</span></div>
+<div class="info-row"><span class="info-label">竞争对手</span><span class="info-value">海致科技 / 明略科技</span></div>
+</div>
+<p><strong>AI建议：</strong>继续推进售前讲解，准备针对蔚来车型的图谱样例。</p>
+<p style="font-size:12px;color:#999;">—— 商机雷达 · 邮件回执自动归档</p>`,
+      },
+      {
+        sender: '小米汽车科技',
+        senderEmail: 'aftersales-procurement@xiaomi-auto.com',
+        senderDept: '小米汽车科技有限公司 · 售后技术采购部',
+        time: '今天 09:32',
+        subject: '小米汽车售后远程诊断平台建设项目招标通知',
+        preview: '项目编号 XMAUTO-2026-0716，预算 680 万元，要求 ISO 9001 + 远程诊断案例...',
+        tags: [{text:'紧急',cls:'urgent'},{text:'A级',cls:'high'}],
+        unread: true,
+        body: `<p>李思远 经理，您好：</p>
+<p>现通知贵司参加<span class="highlight">小米汽车售后远程诊断平台建设项目</span>投标。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">XMAUTO-2026-0716</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 680 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-07-05</span></div>
+<div class="info-row"><span class="info-label">技术答疑</span><span class="info-value">2026-07-12</span></div>
+<div class="info-row"><span class="info-label">开标时间</span><span class="info-value">2026-07-20</span></div>
+<div class="info-row"><span class="info-label">资质要求</span><span class="info-value">ISO 9001 + ISO/IEC 20000 + 2个远程诊断案例</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">86 / 100 (A级)</span></div>
+</div>
+<p><strong>AI建议：</strong>24 小时内发送能力介绍邮件并确认报名路径。竞争对手：华为车BU、中科创达。</p>`,
+      },
+      {
+        sender: '上汽大众供应商门户',
+        senderEmail: 'aftersales-dt@saicvw.com',
+        senderDept: '上汽大众汽车有限公司 · 售后业务部',
+        time: '06-25',
+        subject: '上汽大众售后数字化转型一期项目 · 邀标',
+        preview: '项目编号 SAICVW-2026-0773，预算 720 万元，覆盖客户旅程数字化与数据中台...',
+        tags: [{text:'草稿',cls:'pending'},{text:'A级',cls:'high'}],
+        unread: false,
+        body: `<p>李思远 经理：</p>
+<p>诚邀贵司参与<span class="highlight">上汽大众售后数字化转型一期项目</span>投标。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">SAICVW-2026-0773</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value">¥ 720 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-30</span></div>
+<div class="info-row"><span class="info-label">技术要求</span><span class="info-value">DMS/CRM/ERP 集成 + 微服务架构</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#fa8c16;font-weight:700;">81 / 100 (A级)</span></div>
+<div class="info-row"><span class="info-label">邮件状态</span><span class="info-value" style="color:#722ed1;">草稿中（待发送）</span></div>
+</div>
+<p>请尽快完成回复草稿并提交审批。</p>`,
+      },
+      {
+        sender: '商机AI助手',
+        senderEmail: 'ai-agent@autobid.cn',
+        senderDept: '智能招投标Agent · 系统通知',
+        time: '昨天 17:08',
+        subject: '邮件签收提醒：蔚来知识库项目售前资料已签收',
+        preview: '蔚来汽车用户服务部已签收您的售前讲解资料邮件，预约 7 月 6 日方案讲解...',
+        tags: [{text:'新增',cls:'new'},{text:'已签收',cls:'normal'}],
+        unread: false,
+        body: `<p>邮件签收通知：</p>
+<p>您于昨日 14:20 发送的<span class="highlight">蔚来汽车售后服务知识库建设项目</span>售前讲解资料邮件，对方已于 17:05 签收。</p>
+<div style="background:#f0fff4;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #b7eb8f;">
+<div class="info-row"><span class="info-label">收件人</span><span class="info-value">蔚来汽车 · 用户服务部</span></div>
+<div class="info-row"><span class="info-label">签收时间</span><span class="info-value">2026-06-25 17:05</span></div>
+<div class="info-row"><span class="info-label">附件下载</span><span class="info-value" style="color:#52c41a;">已下载 2 个附件</span></div>
+<div class="info-row"><span class="info-label">下一步</span><span class="info-value">7月6日 14:00 方案讲解</span></div>
+</div>
+<p><strong>AI建议：</strong>提前 24 小时与对方确认讲解人员名单，准备针对蔚来车型的图谱样例。</p>`,
+      },
+    ]
+  },
+  {
+    id: 'wangruolin',
+    name: '王若琳',
+    email: 'wangruolin@autobid.cn',
+    role: '售前解决方案顾问 · 售前部',
+    color: '#1890ff',
+    emails: [
+      {
+        sender: '小鹏汽车供应商平台',
+        senderEmail: 'service-tech@xiaopeng.com',
+        senderDept: '广州小鹏汽车科技有限公司 · 智能售后部',
+        time: '06-24 09:50',
+        subject: '【已发送】小鹏汽车售后AI诊断助手项目 · 答辩方案回执',
+        preview: '项目编号 XPENG-2026-0455，预算 380 万元，已发送答辩方案与本地化部署演示资料...',
+        tags: [{text:'已发送',cls:'new'},{text:'A级',cls:'score'},{text:'已联系',cls:'normal'}],
+        unread: true,
+        body: `<p>王若琳 顾问，您好：</p>
+<p>您已于 06-24 09:50 向<span class="highlight">广州小鹏汽车科技有限公司 · 智能售后部</span>发送答辩方案，对方已签收并预约 7 月 7 日技术答辩。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">XPENG-2026-0455</span></div>
+<div class="info-row"><span class="info-label">项目名称</span><span class="info-value">小鹏汽车售后AI诊断助手项目</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 380 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-30</span></div>
+<div class="info-row"><span class="info-label">技术答辩</span><span class="info-value">2026-07-07</span></div>
+<div class="info-row"><span class="info-label">技术要求</span><span class="info-value">全车系ECU/CAN解析 + 大模型推理 + 本地化部署</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">85 / 100 (A级)</span></div>
+<div class="info-row"><span class="info-label">竞争对手</span><span class="info-value">第四范式 / 澜舟科技</span></div>
+</div>
+<p><strong>AI建议：</strong>大模型方案需重点说明合规与数据安全，准备本地化部署演示。</p>
+<p style="font-size:12px;color:#999;">—— 商机雷达 · 邮件回执自动归档</p>`,
+      },
+      {
+        sender: '广汽集团供应商门户',
+        senderEmail: 'service-ops@gac.com.cn',
+        senderDept: '广州汽车集团乘用车有限公司 · 售后运营部',
+        time: '今天 16:10',
+        subject: '【已发送】广汽传祺售后服务智能调度平台 · 多品牌方案回执',
+        preview: '项目编号 GAC-2026-0541，预算 420 万元，已发送多品牌兼容方案细节...',
+        tags: [{text:'已发送',cls:'new'},{text:'A级',cls:'score'},{text:'已联系',cls:'normal'}],
+        unread: true,
+        body: `<p>王若琳 顾问，您好：</p>
+<p>您已于今日 16:10 向<span class="highlight">广州汽车集团乘用车有限公司 · 售后运营部</span>发送多品牌方案细节邮件，对方系统已签收。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">GAC-2026-0541</span></div>
+<div class="info-row"><span class="info-label">项目名称</span><span class="info-value">广汽传祺售后服务智能调度平台</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value" style="color:#e2231a;font-size:15px;">¥ 420 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-07-02</span></div>
+<div class="info-row"><span class="info-label">方案讲解</span><span class="info-value">2026-07-09</span></div>
+<div class="info-row"><span class="info-label">服务范围</span><span class="info-value">广汽传祺 / 埃安 / 本田 / 丰田</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#52c41a;font-weight:700;">83 / 100 (A级)</span></div>
+<div class="info-row"><span class="info-label">竞争对手</span><span class="info-value">用友汽车 / 东软集团</span></div>
+</div>
+<p><strong>AI建议：</strong>继续推进，准备多品牌兼容的方案细节，强化"位置+技能+负载"多维调度算法说明。</p>
+<p style="font-size:12px;color:#999;">—— 商机雷达 · 邮件回执自动归档</p>`,
+      },
+      {
+        sender: '长安汽车供应商平台',
+        senderEmail: 'aftersales@changan.com.cn',
+        senderDept: '重庆长安汽车股份有限公司 · 售后服务部',
+        time: '06-25',
+        subject: '长安汽车售后服务数字化平台建设项目 · 邀请',
+        preview: '项目编号 CHANGAN-2026-0590，预算 280 万元，邮件回复草稿待审批...',
+        tags: [{text:'草稿',cls:'pending'},{text:'B级',cls:'normal'}],
+        unread: false,
+        body: `<p>王若琳 顾问：</p>
+<p>邀请参与<span class="highlight">长安汽车售后服务数字化平台建设项目</span>，覆盖长安、深蓝、阿维塔多品牌协同。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">CHANGAN-2026-0590</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value">¥ 280 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-07-18</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#fa8c16;font-weight:700;">73 / 100 (B级)</span></div>
+<div class="info-row"><span class="info-label">邮件状态</span><span class="info-value" style="color:#722ed1;">草稿中（待审批后发送）</span></div>
+</div>
+<p>注意：西南区域无常驻团队，需在草稿中补充本地化服务方案。</p>`,
+      },
+      {
+        sender: '奇瑞汽车招标',
+        senderEmail: 'quality-it@chery.cn',
+        senderDept: '奇瑞汽车股份有限公司 · 售后质量管理部',
+        time: '06-24',
+        subject: '奇瑞汽车售后服务质量监控平台项目招标',
+        preview: '项目编号 CHERY-2026-0613，预算 260 万元，2026-06-28 报名截止...',
+        tags: [{text:'草稿',cls:'pending'},{text:'B级',cls:'normal'}],
+        unread: false,
+        body: `<p>王若琳 顾问：</p>
+<p><span class="highlight">奇瑞汽车售后服务质量监控平台项目</span>招标启动，覆盖奇瑞、星途、捷途品牌。</p>
+<div style="background:#f8f8f8;border-radius:10px;padding:14px;margin:12px 0;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">CHERY-2026-0613</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value">¥ 260 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value">2026-06-28</span></div>
+<div class="info-row"><span class="info-label">技术要求</span><span class="info-value">NPS/CSI 多渠道采集 + AI 语义分析 + 7×24 运维</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#fa8c16;font-weight:700;">76 / 100 (B级)</span></div>
+</div>
+<p>需补充安徽本地化运维方案后再提交报名。</p>`,
+      },
+      {
+        sender: '一汽解放供应商系统',
+        senderEmail: 'procurement@fawjiefang.com',
+        senderDept: '一汽解放汽车有限公司 · 采购中心',
+        time: '06-23',
+        subject: '【发送失败】一汽解放重卡车联网平台运维项目',
+        preview: '邮件因对方系统拒收（领域不匹配）发送失败，建议归档为情报...',
+        tags: [{text:'紧急',cls:'urgent'},{text:'C级',cls:'normal'}],
+        unread: false,
+        body: `<p>王若琳 顾问：</p>
+<p>您尝试发送的<span class="highlight">一汽解放重卡车联网平台运维项目</span>邮件 <strong style="color:#e2231a;">发送失败</strong>。</p>
+<div style="background:#fff1f0;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #ffa39e;">
+<div class="info-row"><span class="info-label">项目编号</span><span class="info-value">FAW-2026-0412</span></div>
+<div class="info-row"><span class="info-label">预估金额</span><span class="info-value">¥ 120 万</span></div>
+<div class="info-row"><span class="info-label">报名截止</span><span class="info-value" style="color:#e2231a;">2026-06-28 (已过期)</span></div>
+<div class="info-row"><span class="info-label">失败原因</span><span class="info-value" style="color:#e2231a;">商用车领域，与乘用车智能诊修业务边界偏离</span></div>
+<div class="info-row"><span class="info-label">商机评分</span><span class="info-value" style="color:#e2231a;font-weight:700;">42 / 100 (C级)</span></div>
+</div>
+<p><strong>AI建议：</strong>归档为情报，不安排重点跟进。</p>`,
+      },
+    ]
+  },
+  {
+    id: 'aiagent',
+    name: 'AI助手',
+    email: 'ai-agent@autobid.cn',
+    role: '商机雷达 · 智能助手账号',
+    color: '#13c2c2',
+    emails: [
+      {
+        sender: '商机雷达邮件中心',
+        senderEmail: 'system@autobid.cn',
+        senderDept: '商机雷达 · 邮件发送中心',
+        time: '今天 16:10',
+        subject: '今日邮件发送统计：成功 4 封 / 失败 1 封 / 草稿 4 封',
+        preview: '已发送：吉利/蔚来/小鹏/广汽传祺；草稿：长安/上汽大众/奇瑞...',
+        tags: [{text:'新增',cls:'new'},{text:'统计',cls:'score'}],
+        unread: true,
+        body: `<p>今日邮件发送统计：</p>
+<div style="background:#f0fff4;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #b7eb8f;">
+<p style="font-size:18px;font-weight:700;color:#52c41a;text-align:center;margin-bottom:12px;">📤 已发送 4 封 · 📝 草稿 4 封 · ❌ 失败 1 封</p>
+<div class="info-row"><span class="info-label">✅ 吉利汽车</span><span class="info-value">张晨宇 · 10:35</span></div>
+<div class="info-row"><span class="info-label">✅ 蔚来汽车</span><span class="info-value">李思远 · 昨日 14:20</span></div>
+<div class="info-row"><span class="info-label">✅ 小鹏汽车</span><span class="info-value">王若琳 · 06-24 09:50</span></div>
+<div class="info-row"><span class="info-label">✅ 广汽传祺</span><span class="info-value">王若琳 · 16:10</span></div>
+<div class="info-row"><span class="info-label">📝 长安/上汽大众</span><span class="info-value">草稿待审批</span></div>
+<div class="info-row"><span class="info-label">📝 奇瑞/江淮</span><span class="info-value">草稿待审批</span></div>
+<div class="info-row"><span class="info-label">❌ 一汽解放</span><span class="info-value" style="color:#e2231a;">王若琳 · 领域不匹配</span></div>
+</div>
+<p><strong>AI建议：</strong>请审批待发草稿（共 4 封），并关注一汽解放邮件失败原因复盘。</p>`,
+      },
+      {
+        sender: '商机AI助手',
+        senderEmail: 'ai-agent@autobid.cn',
+        senderDept: '智能招投标Agent · 系统通知',
+        time: '今天 09:15',
+        subject: '商机评分日报：A级 6 个 / B级 2 个 / C级 1 个',
+        preview: '本日新增及评分变更商机汇总，最高评分 89 分（比亚迪AI客服）...',
+        tags: [{text:'新增',cls:'new'},{text:'日报',cls:'score'}],
+        unread: true,
+        body: `<p>本日商机评分日报：</p>
+<div style="background:#f0fff4;border-radius:10px;padding:14px;margin:12px 0;border:1px solid #b7eb8f;">
+<p style="font-size:20px;font-weight:700;color:#52c41a;text-align:center;margin-bottom:12px;">A级 6 · B级 2 · C级 1</p>
+<div class="info-row"><span class="info-label">比亚迪AI客服</span><span class="info-value">89 / 100 (A) 今日截止</span></div>
+<div class="info-row"><span class="info-label">理想零部件</span><span class="info-value">88 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">小米远程诊断</span><span class="info-value">86 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">小鹏AI诊断</span><span class="info-value">85 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">蔚来知识库</span><span class="info-value">84 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">广汽智能调度</span><span class="info-value">83 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">吉利智能维修</span><span class="info-value">82 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">上汽大众数字化</span><span class="info-value">81 / 100 (A)</span></div>
+<div class="info-row"><span class="info-label">奇瑞质量监控</span><span class="info-value">76 / 100 (B)</span></div>
+<div class="info-row"><span class="info-label">长安数字化</span><span class="info-value">73 / 100 (B)</span></div>
+<div class="info-row"><span class="info-label">一汽解放车联网</span><span class="info-value">42 / 100 (C) ❌</span></div>
+</div>`,
+      },
+    ]
+  }
+];
+
+// ==================== State ====================
+let currentAccountId = ACCOUNTS[0].id;
+let currentFilter = 'all';
+let currentTab = 'inbox';
+let currentSearchQuery = '';
+let searchHistory = ['招标', '比亚迪', '电池', '北汽', '线束'];
+let isSearchOpen = false;
+
+// ==================== Render Functions ====================
+function getAccount(id) { return ACCOUNTS.find(a => a.id === id); }
+function getCurrentAccount() { return getAccount(currentAccountId); }
+
+function renderAccountButtons() {
+  const el = document.getElementById('accountButtons');
+  el.innerHTML = ACCOUNTS.map(a => `
+    <div class="account-btn ${a.id === currentAccountId ? 'active' : ''}" onclick="switchAccount('${a.id}')">
+      <div class="avatar" style="background:${a.color}">${a.name[0]}</div>
+      <div class="info">
+        <div class="name">${a.name}</div>
+        <div class="email">${a.email}</div>
+      </div>
+      <span class="badge">${a.emails.filter(e => e.unread).length}</span>
+    </div>
+  `).join('');
+
+  // Stats
+  const acc = getCurrentAccount();
+  const unread = acc.emails.filter(e => e.unread).length;
+  document.getElementById('statsArea').innerHTML =
+    `📧 总邮件 ${acc.emails.length} 封<br>` +
+    `🔴 未读 ${unread} 封<br>` +
+    `📋 职位：${acc.role}`;
+}
+
+function renderEmails() {
+  const acc = getCurrentAccount();
+  let emails = acc.emails;
+
+  if (currentTab === 'opportunities') {
+    emails = emails.filter(e => e.sender.includes('商机') || e.subject.includes('商机'));
+  } else if (currentTab === 'starred') {
+    emails = emails.filter(e => e.tags.some(t => t.cls === 'score' || t.cls === 'high'));
+  }
+
+  if (currentFilter !== 'all') {
+    emails = emails.filter(e => e.tags.some(t => t.cls === currentFilter));
+  }
+
+  const el = document.getElementById('emailList');
+  if (emails.length === 0) {
+    el.innerHTML = '<div style="text-align:center;padding:60px 20px;color:#999;"><div style="font-size:48px;margin-bottom:12px;">📭</div><div>暂无邮件</div></div>';
+    return;
+  }
+
+  el.innerHTML = emails.map((mail, i) => `
+    <div class="email-item ${mail.unread ? 'unread' : ''}" onclick="openDetail(${i}, '${currentTab}', '${currentFilter}')">
+      <div class="email-avatar" style="background:${acc.color}">${mail.sender[0]}</div>
+      <div class="email-body">
+        <div class="email-top">
+          <span class="email-sender">${mail.sender}</span>
+          <span class="email-time">${mail.time}</span>
+        </div>
+        <div class="email-subject">${mail.subject}</div>
+        <div class="email-preview">${mail.preview}</div>
+        <div class="email-tags">${mail.tags.map(t => `<span class="email-tag ${t.cls}">${t.text}</span>`).join('')}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderModalAccounts() {
+  const el = document.getElementById('modalAccounts');
+  el.innerHTML = ACCOUNTS.map(a => `
+    <div class="modal-account ${a.id === currentAccountId ? 'selected' : ''}" onclick="switchAccount('${a.id}'); closeAccountModal();">
+      <div class="avatar" style="background:${a.color}">${a.name[0]}</div>
+      <div class="info">
+        <div class="name">${a.name}</div>
+        <div class="email">${a.email}</div>
+        <div class="role">${a.role}</div>
+      </div>
+      ${a.id === currentAccountId ? '<span class="check">✓</span>' : ''}
+    </div>
+  `).join('');
+}
+
+// ==================== Actions ====================
+function switchAccount(id) {
+  currentAccountId = id;
+  currentFilter = 'all';
+  closeDetail();
+  renderAccountButtons();
+  renderEmails();
+  renderModalAccounts();
+  showToast(`已切换至 ${getAccount(id).name}`);
+}
+
+function switchTab(el, tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderEmails();
+}
+
+function filterEmails(el, filter) {
+  currentFilter = filter;
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderEmails();
+}
+
+// ==================== Search ====================
+function toggleSearch() {
+  isSearchOpen = true;
+  document.getElementById('searchPanel').classList.add('show');
+  renderSearchBody();
+  setTimeout(() => document.getElementById('searchInput').focus(), 350);
+}
+
+function closeSearch() {
+  isSearchOpen = false;
+  document.getElementById('searchPanel').classList.remove('show');
+}
+
+function onSearchInput(val) {
+  currentSearchQuery = val.trim();
+  document.getElementById('searchClearBtn').classList.toggle('show', currentSearchQuery.length > 0);
+  if (currentSearchQuery.length > 0) execSearch();
+  else renderSearchBody();
+}
+
+function clearSearchInput() {
+  document.getElementById('searchInput').value = '';
+  currentSearchQuery = '';
+  document.getElementById('searchClearBtn').classList.remove('show');
+  renderSearchBody();
+  document.getElementById('searchInput').focus();
+}
+
+function execSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) { renderSearchBody(); return; }
+  currentSearchQuery = q;
+  // Save to history
+  if (!searchHistory.includes(q)) { searchHistory.unshift(q); if (searchHistory.length > 10) searchHistory.pop(); }
+  renderSearchResults(q);
+}
+
+function fuzzyMatch(text, query) {
+  if (!text || !query) return false;
+  text = text.toLowerCase();
+  query = query.toLowerCase();
+  // Exact substring match (highest priority)
+  if (text.includes(query)) return true;
+  // Pinyin-like: check if all chars of query appear in order
+  let qi = 0;
+  for (let ti = 0; ti < text.length && qi < query.length; ti++) {
+    if (text[ti] === query[qi]) qi++;
+  }
+  return qi === query.length;
+}
+
+function highlightText(text, query) {
+  if (!query || !text) return text;
+  const re = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+  return text.replace(re, '<span class="search-highlight">$1</span>');
+}
+
+function searchAllAccounts(query) {
+  const results = [];
+  ACCOUNTS.forEach(acc => {
+    acc.emails.forEach((mail, idx) => {
+      const searchable = [
+        mail.sender, mail.senderEmail, mail.senderDept,
+        mail.subject, mail.preview,
+        mail.tags.map(t => t.text).join(' '),
+        // Also search the raw text content from body (strip HTML tags)
+        (mail.body || '').replace(/<[^>]+>/g, '')
+      ].join(' ');
+      // Score: exact substring in subject > enterprise name in sender/dept > subject match > body match
+      let score = 0;
+      const q = query.toLowerCase();
+      const subjLow = mail.subject.toLowerCase();
+      const senderLow = mail.sender.toLowerCase();
+      const deptLow = mail.senderDept.toLowerCase();
+      const previewLow = mail.preview.toLowerCase();
+      const bodyText = (mail.body || '').replace(/<[^>]+>/g, '').toLowerCase();
+
+      // Enterprise name match (sender or dept) — high priority
+      if (senderLow.includes(q) || deptLow.includes(q)) score += 100;
+      // Subject match
+      if (subjLow.includes(q)) score += 80;
+      // Preview match
+      if (previewLow.includes(q)) score += 60;
+      // Body content match
+      if (bodyText.includes(q)) score += 40;
+      // Fuzzy: all chars in order across searchable text
+      if (score === 0 && fuzzyMatch(searchable, query)) score += 20;
+      // Tag text match
+      if (mail.tags.some(t => t.text.toLowerCase().includes(q))) score += 50;
+
+      if (score > 0) {
+        results.push({ accountId: acc.id, accountName: acc.name, accountColor: acc.color, mail, score, emailIndex: idx });
+      }
+    });
+  });
+  return results.sort((a, b) => b.score - a.score);
+}
+
+function renderSearchBody() {
+  const body = document.getElementById('searchBody');
+  body.innerHTML = `
+    <div class="search-section-title">快捷搜索</div>
+    <div class="search-quick-tags">
+      <div class="search-quick-tag" onclick="quickSearch('招标')"><span class="icon">📋</span> 招标公告</div>
+      <div class="search-quick-tag" onclick="quickSearch('评分')"><span class="icon">⭐</span> AI评分</div>
+      <div class="search-quick-tag" onclick="quickSearch('紧急')"><span class="icon">🔴</span> 紧急商机</div>
+      <div class="search-quick-tag" onclick="quickSearch('比亚迪')"><span class="icon">🏭</span> 比亚迪</div>
+      <div class="search-quick-tag" onclick="quickSearch('蔚来')"><span class="icon">🏭</span> 蔚来汽车</div>
+      <div class="search-quick-tag" onclick="quickSearch('电池')"><span class="icon">🔋</span> 电池相关</div>
+      <div class="search-quick-tag" onclick="quickSearch('线束')"><span class="icon">🔌</span> 线束/电气</div>
+      <div class="search-quick-tag" onclick="quickSearch('模具')"><span class="icon">🔧</span> 模具开发</div>
+    </div>
+    ${searchHistory.length > 0 ? `
+      <div class="search-history-header">
+        <span>搜索历史</span>
+        <button onclick="clearSearchHistory()">清除</button>
+      </div>
+      <div class="search-history-list">
+        ${searchHistory.map(h => `
+          <div class="search-history-item" onclick="quickSearch('${h}')">
+            <svg viewBox="0 0 24 24"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+            ${h}
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+}
+
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  currentSearchQuery = q;
+  document.getElementById('searchClearBtn').classList.add('show');
+  execSearch();
+}
+
+function clearSearchHistory() {
+  searchHistory = [];
+  renderSearchBody();
+}
+
+function renderSearchResults(query) {
+  const results = searchAllAccounts(query);
+  const body = document.getElementById('searchBody');
+
+  if (results.length === 0) {
+    body.innerHTML = `
+      <div class="search-empty">
+        <div class="icon">🔍</div>
+        <div>未找到「${query}」相关结果</div>
+        <div class="tip">试试其他关键词，如企业名称、项目名称</div>
+      </div>
+    `;
+    return;
+  }
+
+  // Group by account for scope display
+  const accountCounts = {};
+  results.forEach(r => {
+    accountCounts[r.accountName] = (accountCounts[r.accountName] || 0) + 1;
+  });
+  const scopeStr = Object.entries(accountCounts).map(([n, c]) => `${n}(${c})`).join(' · ');
+
+  body.innerHTML = `
+    <div class="search-results-header">
+      <span class="count">找到 <b>${results.length}</b> 条相关结果</span>
+      <span class="scope">${scopeStr}</span>
+    </div>
+    ${results.map(r => `
+      <div class="search-result-item" onclick="openSearchResult('${r.accountId}', ${r.emailIndex})">
+        <div class="email-avatar" style="background:${r.accountColor}">${r.mail.sender[0]}</div>
+        <div class="email-body">
+          <div class="account-badge">${r.accountName} · ${r.accountId === '${ACCOUNTS[0].id}' ? '' : ''}${ACCOUNTS.find(a=>a.id===r.accountId)?.role || ''}</div>
+          <div class="email-top" style="margin-top:4px;">
+            <span class="email-sender">${highlightText(r.mail.sender, query)}</span>
+            <span class="email-time">${r.mail.time}</span>
+          </div>
+          <div class="email-subject">${highlightText(r.mail.subject, query)}</div>
+          <div class="email-preview">${highlightText(r.mail.preview, query)}</div>
+          <div class="email-tags">${r.mail.tags.map(t => `<span class="email-tag ${t.cls}">${t.text}</span>`).join('')}</div>
+        </div>
+      </div>
+    `).join('')}
+  `;
+}
+
+// ==================== Attachments ====================
+function getAttachmentsForEmail(mail) {
+  const subj = mail.subject || '';
+  const sender = mail.sender || '';
+  // 商机 AI 助手类邮件
+  if (sender.includes('商机AI') || sender.includes('AI助手')) {
+    return [
+      { name: 'AI综合评分报告.pdf', size: '2.4 MB', type: 'pdf' },
+      { name: '商机维度分析明细.xlsx', size: '856 KB', type: 'excel' },
+      { name: '历史相似项目参考.docx', size: '512 KB', type: 'word' }
+    ];
+  }
+  // 招标/集采类邮件
+  if (subj.includes('招标') || subj.includes('集采') || subj.includes('招标公告') || subj.includes('招标通知')) {
+    return [
+      { name: '招标文件正本.pdf', size: '5.2 MB', type: 'pdf' },
+      { name: '资格预审申请表.docx', size: '128 KB', type: 'word' },
+      { name: '技术规格书.xlsx', size: '1.1 MB', type: 'excel' },
+      { name: '投标模板包.zip', size: '8.7 MB', type: 'zip' }
+    ];
+  }
+  // 技术评审/方案类
+  if (subj.includes('技术方案') || subj.includes('技术评审') || subj.includes('方案征集')) {
+    return [
+      { name: '技术评审要求说明.pdf', size: '1.8 MB', type: 'pdf' },
+      { name: '技术方案模板.docx', size: '420 KB', type: 'word' },
+      { name: '过往案例图册.zip', size: '12.3 MB', type: 'zip' }
+    ];
+  }
+  // 续签/邀请类
+  if (subj.includes('续签') || subj.includes('邀请') || subj.includes('遴选')) {
+    return [
+      { name: '合作邀请函.pdf', size: '980 KB', type: 'pdf' },
+      { name: '历史合作评分.xlsx', size: '256 KB', type: 'excel' }
+    ];
+  }
+  // 预警/截止
+  if (subj.includes('预警') || subj.includes('截止')) {
+    return [
+      { name: '待办事项清单.pdf', size: '320 KB', type: 'pdf' }
+    ];
+  }
+  return [];
+}
+
+const ATT_ICON_TEXT = { pdf: 'PDF', excel: 'XLS', word: 'DOC', zip: 'ZIP', image: 'IMG', default: 'FILE' };
+
+function escAttr(s) {
+  return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+function renderAttachments(mail) {
+  const attachments = getAttachmentsForEmail(mail);
+  if (attachments.length === 0) return '';
+  const totalSize = attachments.length;
+  return `
+    <div class="detail-attachments">
+      <div class="detail-attachments-header">
+        <div class="detail-attachments-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          附件
+        </div>
+        <div class="detail-attachments-count">${totalSize} 个文件</div>
+      </div>
+      ${attachments.map(a => `
+        <div class="attachment-item" onclick="downloadAttachment('${escAttr(a.name)}','${a.type}','${a.size}')">
+          <div class="attachment-icon ${a.type}">${ATT_ICON_TEXT[a.type] || ATT_ICON_TEXT.default}</div>
+          <div class="attachment-info">
+            <div class="attachment-name">${a.name}</div>
+            <div class="attachment-meta">
+              <span>${a.type.toUpperCase()}</span>
+              <span class="dot"></span>
+              <span>${a.size}</span>
+            </div>
+          </div>
+          <button class="attachment-download" onclick="event.stopPropagation(); downloadAttachment('${escAttr(a.name)}','${a.type}','${a.size}')" title="下载">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function downloadAttachment(name, type, size) {
+  const acc = getCurrentAccount();
+  const now = new Date();
+  const stamp = now.toLocaleString('zh-CN');
+  const content =
+    `========================================\n` +
+    `  ${name}\n` +
+    `========================================\n\n` +
+    `【模拟附件 - 商机雷达系统】\n\n` +
+    `文件类型：${type.toUpperCase()}\n` +
+    `文件大小：${size}\n` +
+    `接收账户：${acc.name} <${acc.email}>\n` +
+    `下载时间：${stamp}\n\n` +
+    `----------------------------------------\n` +
+    `本附件由企业邮箱模拟器自动生成，\n` +
+    `仅用于演示，不包含真实业务数据。\n` +
+    `----------------------------------------\n`;
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 100);
+  showToast(`已下载：${name}`);
+}
+
+// ==================== Detail Action Bar ====================
+function renderDetailActionBar() {
+  const bar = document.getElementById('detailActionBar');
+  bar.innerHTML = `
+    <button class="action-icon-btn danger" onclick="actionDelete()" title="删除">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-2 14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      删除
+    </button>
+    <button class="action-icon-btn" onclick="actionShare()" title="分享">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      分享
+    </button>
+    <button class="action-icon-btn primary" onclick="actionReply()" title="回复">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
+      回复
+    </button>
+    <button class="action-icon-btn" onclick="actionForward()" title="转发">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 17 20 12 15 7"/><path d="M4 18v-2a4 4 0 0 1 4-4h12"/></svg>
+      转发
+    </button>
+    <button class="action-icon-btn" onclick="openMoreMenu()" title="更多">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
+      更多
+    </button>
+  `;
+}
+
+function actionDelete() {
+  if (!confirm('确定删除这封邮件？')) return;
+  showToast('邮件已删除');
+  setTimeout(closeDetail, 300);
+}
+function actionShare() { showToast('已生成分享链接'); }
+function actionReply() { showToast('已打开回复编辑器'); }
+function actionForward() { showToast('已打开转发编辑器'); }
+
+function openMoreMenu() {
+  const menu = document.getElementById('moreMenu');
+  menu.innerHTML = `
+    <div class="more-menu-handle"></div>
+    <div class="more-menu-item" onclick="actionArchive()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      <span class="label">归档</span>
+      <span class="arrow">›</span>
+    </div>
+    <div class="more-menu-item" onclick="actionMove()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      <span class="label">移动邮件</span>
+      <span class="arrow">›</span>
+    </div>
+    <div class="more-menu-item" onclick="actionRemindLater()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="label">稍后提醒</span>
+      <span class="arrow">›</span>
+    </div>
+    <div class="more-menu-divider"></div>
+    <div class="more-menu-item cancel" onclick="closeMoreMenu()">取消</div>
+  `;
+  document.getElementById('moreMenuOverlay').classList.add('show');
+}
+
+function closeMoreMenu(e) {
+  if (e && e.target !== document.getElementById('moreMenuOverlay')) return;
+  document.getElementById('moreMenuOverlay').classList.remove('show');
+}
+function _closeMoreMenuDirect() {
+  document.getElementById('moreMenuOverlay').classList.remove('show');
+}
+function actionArchive() { _closeMoreMenuDirect(); showToast('已归档到「重要项目」'); }
+function actionMove() { _closeMoreMenuDirect(); showToast('已移动至「招标项目」文件夹'); }
+function actionRemindLater() { _closeMoreMenuDirect(); showToast('将在 2 小时后提醒您'); }
+
+function openSearchResult(accountId, emailIndex) {
+  closeSearch();
+  // Switch to the account first if different
+  if (accountId !== currentAccountId) {
+    currentAccountId = accountId;
+    renderAccountButtons();
+    renderModalAccounts();
+  }
+  // Open detail directly from the account's email array
+  const acc = getAccount(accountId);
+  const mail = acc.emails[emailIndex];
+  if (!mail) return;
+  mail.unread = false;
+  renderAccountButtons();
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-sender-block">
+      <div class="detail-sender-avatar" style="background:${acc.color}">${mail.sender[0]}</div>
+      <div class="detail-sender-info">
+        <div class="name">${mail.sender}</div>
+        <div class="email">${mail.senderEmail}</div>
+        <div class="dept">${mail.senderDept}</div>
+      </div>
+      <div class="detail-meta">${mail.time}</div>
+    </div>
+    <div class="detail-subject">
+      <h3>${mail.subject}</h3>
+      <div class="tags">${mail.tags.map(t => `<span class="email-tag ${t.cls}">${t.text}</span>`).join('')}</div>
+    </div>
+    <div class="detail-body">${mail.body}</div>
+    ${renderAttachments(mail)}
+  `;
+  renderDetailActionBar();
+  document.getElementById('detailView').classList.add('show');
+}
+
+function openDetail(index, tab, filter) {
+  const acc = getCurrentAccount();
+  let emails = acc.emails;
+  if (tab === 'opportunities') emails = emails.filter(e => e.sender.includes('商机') || e.subject.includes('商机'));
+  else if (tab === 'starred') emails = emails.filter(e => e.tags.some(t => t.cls === 'score' || t.cls === 'high'));
+  if (filter !== 'all') emails = emails.filter(e => e.tags.some(t => t.cls === filter));
+
+  const mail = emails[index];
+  if (!mail) return;
+
+  // Mark as read
+  mail.unread = false;
+  renderAccountButtons();
+
+  document.getElementById('detailContent').innerHTML = `
+    <div class="detail-sender-block">
+      <div class="detail-sender-avatar" style="background:${acc.color}">${mail.sender[0]}</div>
+      <div class="detail-sender-info">
+        <div class="name">${mail.sender}</div>
+        <div class="email">${mail.senderEmail}</div>
+        <div class="dept">${mail.senderDept}</div>
+      </div>
+      <div class="detail-meta">${mail.time}</div>
+    </div>
+    <div class="detail-subject">
+      <h3>${mail.subject}</h3>
+      <div class="tags">${mail.tags.map(t => `<span class="email-tag ${t.cls}">${t.text}</span>`).join('')}</div>
+    </div>
+    <div class="detail-body">${mail.body}</div>
+    ${renderAttachments(mail)}
+  `;
+  renderDetailActionBar();
+  document.getElementById('detailView').classList.add('show');
+}
+
+function closeDetail() {
+  document.getElementById('detailView').classList.remove('show');
+}
+
+function toggleAccountModal() {
+  renderModalAccounts();
+  document.getElementById('modalOverlay').classList.add('show');
+}
+
+function closeAccountModal() {
+  document.getElementById('modalOverlay').classList.remove('show');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeAccountModal();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById('statusTime').textContent =
+    now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+}
+
+// ==================== Init ====================
+renderAccountButtons();
+renderEmails();
+renderModalAccounts();
+updateClock();
+setInterval(updateClock, 30000);
+</script>
+</body>
+</html>

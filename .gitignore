@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+.codex-vite.err.log
+.codex-vite.out.log
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.env.*

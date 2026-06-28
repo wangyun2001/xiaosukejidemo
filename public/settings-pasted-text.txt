@@ -1,0 +1,1358 @@
+整理当前项目两个文件夹，为两个文件夹写出对应的后端接口请求，并在目录中新建一个对应的数据处理输入输出文件夹，以整理结果。进行展示
+
+  Thought for 24s, searched for 1 pattern, read 4 files
+
+我来整理当前项目结构，创建后端接口请求和数据处理文件夹。
+
+项目结构分析
+
+当前 hc_test 目录包含：
+- api_demo.ipynb - OpenAI API 调用演示
+- information_extraction/ - 信息抽取模块（招标文件 + 公司信息）
+
+现在创建对应的后端接口请求和数据处理文件夹：
+
+● Write(api_requests\bid_extraction_api.py)
+Wrote 107 lines to api_requests\bid_extraction_api.py
+"""招标文件信息抽取 - 后端接口请求封装
+
+提供 FastAPI 风格的接口定义和请求示例
+"""
+
+from typing import Optional
+from pydantic import BaseModel, Field
+
+
+# ========== 请求模型 ==========
+… +97 lines
+
+● Write(api_requests\company_extraction_api.py)
+Wrote 96 lines to api_requests\company_extraction_api.py
+"""公司信息抽取 - 后端接口请求封装
+
+提供 FastAPI 风格的接口定义和请求示例
+"""
+
+from typing import Optional
+from pydantic import BaseModel, Field
+
+
+# ========== 请求模型 ==========
+… +86 lines
+
+● Write(api_requests\__init__.py)
+Wrote 11 lines to api_requests\__init__.py
+"""后端接口请求定义"""
+
+from .bid_extraction_api import BidExtractionRequest, BidExtractionResponse
+from .company_extraction_api import CompanyExtractionRequest, CompanyExtractionResponse
+
+__all__ = [
+    "BidExtractionRequest",
+    "BidExtractionResponse",
+    "CompanyExtractionRequest",
+    "CompanyExtractionResponse",
+… +1 line
+
+● Write(data_io\sample_input\bid_sample.txt)
+Wrote 44 lines to data_io\sample_input\bid_sample.txt
+标公告
+
+目名称：东风汽车售后服务智能化平台建设项目
+目编号：ZB-2024-001
+标人：东风汽车集团有限公司
+
+、项目概况
+
+提升东风汽车售后服务质量，现面向社会公开招标建设售后服务智能化平台。该平台需具备智能诊断、远程诊断、维
+工单管理、知识库管理等核心功能。
+… +35 lines
+
+● Write(data_io\sample_input\company_sample.txt)
+Wrote 55 lines to data_io\sample_input\company_sample.txt
+司简介
+
+X智能科技有限公司
+
+、公司概况
+
+X智能科技有限公司成立于2018年，总部位于上海，是一家专注于汽车行业智能化解决方案的高科技公司。公司现有员
+150余人，注册资金5000万元人民币。
+
+司官网：https://www.example-tech.com
+… +46 lines
+
+● Write(data_io\sample_output\bid_extraction_result.json)
+Wrote 41 lines to data_io\sample_output\bid_extraction_result.json
+{
+  "元信息": {
+    "源文件": "D:/demo/agent-platform/AAAAAA/hc_test/data_io/sample_input/bid_sample.txt",
+    "模型": "gpt-4o",
+    "文档是否截断": false,
+    "原文字符数": 1256,
+    "发送字符数": 1256
+  },
+  "基础信息": {
+    "项目名称": "东风汽车售后服务智能化平台建设项目",
+… +31 lines
+
+● Write(data_io\sample_output\company_extraction_result.json)
+Wrote 33 lines to data_io\sample_output\company_extraction_result.json
+{
+  "元信息": {
+    "源文件": "D:/demo/agent-platform/AAAAAA/hc_test/data_io/sample_input/company_sample.txt",
+    "模型": "gpt-4o",
+    "文档是否截断": false,
+    "原文字符数": 986,
+    "发送字符数": 986
+  },
+  "A. 基础信息": {
+    "公司名称": "XX智能科技有限公司",
+… +23 lines
+
+● Write(data_io\README.md)
+Wrote 62 lines to data_io\README.md
+# 数据处理输入输出文件夹
+
+本文件夹用于存放信息抽取模块的输入样本和输出结果。
+
+## 目录结构
+
+```
+data_io/
+├── README.md              # 本说明文件
+├── sample_input/          # 输入样本
+… +52 lines
+
+● Write(api_requests\README.md)
+Wrote 119 lines to api_requests\README.md
+# 后端接口请求定义
+
+本文件夹包含信息抽取模块的后端 API 接口定义。
+
+## 文件说明
+
+| 文件 | 功能 | 接口 |
+|------|------|------|
+| `bid_extraction_api.py` | 招标文件信息抽取 | `POST /api/v1/bid/extract` |
+| `company_extraction_api.py` | 公司信息抽取 | `POST /api/v1/company/extract` |
+… +109 lines
+
+● Write(README.md)
+Wrote 122 lines to README.md
+# HC Test - 汽车招投标信息抽取工具
+
+本项目用于从招标文件和公司介绍文档中自动抽取结构化信息。
+
+## 项目结构
+
+```
+hc_test/
+├── README.md                    # 本说明文件
+├── api_demo.ipynb              # OpenAI API 调用演示
+… +112 lines
+
+  Thought for 3s
+
+已完成项目整理。以下是整理结果：
+
+---
+📁 整理后的项目结构
+
+hc_test/
+├── README.md                           # 项目总说明文档
+├── api_demo.ipynb                     # OpenAI API 调用演示
+│
+├── information_extraction/            # 核心抽取模块
+│   ├── utils/
+│   │   ├── ie_core.py                 # 招标文件抽取核心逻辑
+│   │   └── company_ie_core.py         # 公司信息抽取核心逻辑
+│   ├── demo.ipynb                     # 招标文件抽取演示
+│   ├── company_demo.ipynb             # 公司信息抽取演示
+│   ├── model_prompt_dump.txt          # 模型 prompt 记录
+│   └── company_model_prompt_dump.txt  # 公司模型 prompt 记录
+│
+├── api_requests/                      # 【新建】后端接口请求定义
+│   ├── README.md                      # 接口说明文档
+│   ├── __init__.py                    # Python 包初始化
+│   ├── bid_extraction_api.py          # 招标文件抽取接口定义
+│   └── company_extraction_api.py      # 公司信息抽取接口定义
+│
+└── data_io/                           # 【新建】数据处理输入输出
+    ├── README.md                      # 数据说明文档
+    ├── sample_input/                  # 输入样本
+    │   ├── bid_sample.txt             # 招标文件样本
+    │   └── company_sample.txt         # 公司介绍样本
+    └── sample_output/                 # 输出结果
+        ├── bid_extraction_result.json # 招标文件抽取结果示例
+        └── company_extraction_result.json
+
+---
+🔌 后端接口定义
+
+接口 1：招标文件信息抽取
+
+┌──────┬──────────────────────────────────────────────────────────────────┐
+│ 项目 │                               内容                               │
+├──────┼──────────────────────────────────────────────────────────────────┤
+│ 接口 │ POST /api/v1/bid/extract                                         │
+├──────┼──────────────────────────────────────────────────────────────────┤
+│ 功能 │ 从招标文件中抽取结构化字段                                       │
+├──────┼──────────────────────────────────────────────────────────────────┤
+│ 输入 │ 文件路径、模型配置                                               │
+├──────┼──────────────────────────────────────────────────────────────────┤
+│ 输出 │ 元信息、基础信息、客户筛选、业务范围、资质要求、数据源、联系方式 │
+└──────┴──────────────────────────────────────────────────────────────────┘
+
+接口 2：公司信息抽取
+
+┌──────┬──────────────────────────────────────┐
+│ 项目 │                 内容                 │
+├──────┼──────────────────────────────────────┤
+│ 接口 │ POST /api/v1/company/extract         │
+├──────┼──────────────────────────────────────┤
+│ 功能 │ 从公司介绍中抽取结构化字段           │
+├──────┼──────────────────────────────────────┤
+│ 输入 │ 文件路径、模型配置                   │
+├──────┼──────────────────────────────────────┤
+│ 输出 │ 元信息、基础信息、业务能力、资质状态 │
+└──────┴──────────────────────────────────────┘
+
+---
+📊 数据输入输出示例
+
+输入样本 (data_io/sample_input/)
+
+bid_sample.txt - 招标文件样本内容：
+- 项目名称：东风汽车售后服务智能化平台建设项目
+- 招标人：东风汽车集团有限公司
+- 业务范围：智能诊断、远程诊断、维修工单管理
+
+company_sample.txt - 公司介绍样本内容：
+- 公司名称：XX智能科技有限公司
+- 成立年份：2018年
+- 核心业务：汽车智能诊断平台
+
+输出结果 (data_io/sample_output/)
+
+bid_extraction_result.json 示例：
+{
+  "基础信息": {
+    "项目名称": "东风汽车售后服务智能化平台建设项目",
+    "项目编号": "ZB-2024-001",
+    "招标人或甲方": "东风汽车集团有限公司"
+  },
+  "目标客户筛选": {
+    "核心客户名称": "东风汽车",
+    "行业标签": ["汽车", "主机厂", "售后服务"]
+  }
+}
+
+company_extraction_result.json 示例：
+{
+  "A. 基础信息": {
+    "公司名称": "XX智能科技有限公司",
+    "成立年份": "2018",
+    "公司人员规模": "150余人"
+  },
+  "C. 公司资质筛选": {
+    "CMMI": "已具备",
+    "ISO27001": "已具备",
+    "高新技术企业": "已具备"
+  }
+}
+
+---
+📝 使用说明
+
+┌──────────────┬─────────────────────────────────────────────────────┐
+│     操作     │                      命令/方式                      │
+├──────────────┼─────────────────────────────────────────────────────┤
+│ 招标文件抽取 │ extract_bid_fields(file_path, api_key)              │
+├──────────────┼─────────────────────────────────────────────────────┤
+│ 公司信息抽取 │ extract_company_fields(file_path, api_key)          │
+├──────────────┼─────────────────────────────────────────────────────┤
+│ API 调用     │ POST /api/v1/bid/extract 或 /api/v1/company/extract │
+├──────────────┼─────────────────────────────────────────────────────┤
+│ 查看示例     │ 参考 data_io/sample_output/ 目录                    │
+└──────────────┴─────────────────────────────────────────────────────┘
+
+✻ Sautéed for 3m 10s
+
+※ recap: 项目目标是整理hc_test信息抽取模块的接口和数据。已创建api_requests文件夹定义后端接口，data_io文件夹存放输入输出样本。下一步可查看README文档了解使用方式。 (disable recaps in /config)
+
+❯ 这两个文件夹有几个后端的api接口请求。并写成后端api接口Claude.md文件写入文件中。
+
+  Thought for 7s
+
+● Write(CLAUDE.md)
+Wrote 263 lines to CLAUDE.md
+# CLAUDE.md - 后端 API 接口文档
+
+本文件记录 hc_test 项目的所有后端 API 接口定义。
+
+## API 接口总览
+
+| 序号 | 接口路径 | 功能 | 方法 |
+|------|----------|------|------|
+| 1 | `/api/v1/bid/extract` | 招标文件信息抽取 | POST |
+| 2 | `/api/v1/company/extract` | 公司信息抽取 | POST |
+… +253 lines
+
+  Thought for 5s
+
+已完成！创建了 CLAUDE.md 文件，记录了所有后端 API 接口。
+
+---
+📊 API 接口统计
+
+┌──────┬─────────────────────────┬──────────────────┬──────┐
+│ 序号 │        接口路径         │       功能       │ 方法 │
+├──────┼─────────────────────────┼──────────────────┼──────┤
+│ 1    │ /api/v1/bid/extract     │ 招标文件信息抽取 │ POST │
+├──────┼─────────────────────────┼──────────────────┼──────┤
+│ 2    │ /api/v1/company/extract │ 公司信息抽取     │ POST │
+└──────┴─────────────────────────┴──────────────────┴──────┘
+
+共计 2 个后端 API 接口
+
+---
+📄 CLAUDE.md 文件内容概览
+
+hc_test/CLAUDE.md
+├── API 接口总览
+├── 接口详情
+│   ├── 1. 招标文件信息抽取
+│   │   ├── 接口路径
+│   │   ├── 请求参数
+│   │   ├── 响应字段
+│   │   └── curl 示例
+│   └── 2. 公司信息抽取
+│       ├── 接口路径
+│       ├── 请求参数
+│       ├── 响应字段
+│       └── curl 示例
+├── 通用说明
+│   ├── 支持的文件格式
+│   ├── 认证方式
+│   ├── 错误码
+│   └── 环境变量
+└── 调用示例
+    ├── Python 调用
+    └── 使用内置函数
+
+---
+🔌 接口详情摘要
+
+接口 1：招标文件信息抽取
+
+- 路径: POST /api/v1/bid/extract
+- 输入: 文件路径、模型配置
+- 输出: 7 大类字段（元信息、基础信息、客户筛选、业务范围、资质要求、数据源、联系方式）
+
+接口 2：公司信息抽取
+
+- 路径: POST /api/v1/company/extract
+- 输入: 文件路径、模型配置
+- 输出: 4 大类字段（元信息、基础信息、业务能力、资质状态）
+
+✻ Sautéed for 53s
+
+❯ 招标文件抽取api接口需要用于agent封装配置，在后端管理后台配置agent请求和配置，同时把导入的线索换成csv数据和上传pdf压缩包，压缩包中显示每个线索的名称和标书文件用于上传线索。agent智能体需要在收到了上传的招标文件抽取然后赋予文件标签，输出结论，并作为文件标签做处理。
+
+  Thought for 6s
+
+我来设计 Agent 封装配置，支持 CSV 导入和 PDF 压缩包上传的招标文件处理流程。
+
+● Write(agent_config\agent_definition.json)
+Wrote 78 lines to agent_config\agent_definition.json
+{
+  "agent_id": "bid_extraction_agent",
+  "agent_name": "招标文件信息抽取智能体",
+  "agent_version": "1.0.0",
+  "description": "自动处理上传的招标文件，抽取结构化信息，赋予标签分类，输出分析结论",
+  "capabilities": [
+    "文件解析",
+    "信息抽取",
+    "标签分类",
+    "结论生成"
+… +68 lines
+
+● Write(agent_config\api_endpoints.json)
+Wrote 118 lines to agent_config\api_endpoints.json
+{
+  "base_url": "/api/v1/agent/bid",
+  "endpoints": [
+    {
+      "id": "upload_csv",
+      "name": "上传 CSV 线索数据",
+      "method": "POST",
+      "path": "/upload/csv",
+      "description": "上传包含线索信息的 CSV 文件",
+      "request": {
+… +108 lines
+
+● Write(agent_config\tag_definition.json)
+Wrote 151 lines to agent_config\tag_definition.json
+{
+  "tag_system": {
+    "version": "1.0.0",
+    "description": "招标文件标签分类体系",
+    "categories": [
+      {
+        "category_id": "industry",
+        "category_name": "行业标签",
+        "description": "根据项目所属行业分类",
+        "tags": [
+… +141 lines
+
+● Write(agent_config\csv_template.csv)
+Wrote 6 lines to agent_config\csv_template.csv
+线索编号,线索名称,招标人,项目名称,文件路径,文件类型,备注
+BL-2026-001,东风汽车售后项目,东风汽车集团,东风汽车售后服务智能化平台建设项目,D:/uploads/bids/东风招标文件
+.pdf,招标文件,重点客户
+BL-2026-002,上汽智能诊断项目,上汽集团,上汽智能诊断系统采购项目,D:/uploads/bids/上汽招标文件.docx,招标文件
+,
+BL-2026-003,北汽远程诊断平台,北汽集团,北汽远程诊断平台建设项目,D:/uploads/bids/北汽标书.pdf,技术任务书,
+BL-2026-004,广汽售后数字化,广汽集团,广汽售后服务数字化升级项目,D:/uploads/bids/广汽招标.pdf,招标文件,截止
+时间紧
+BL-2026-005,长安汽车知识库,长安汽车,长安汽车维修知识库系统,D:/uploads/bids/长安SOW.docx,SOW,
+
+● Write(agent_config\zip_structure.md)
+Wrote 85 lines to agent_config\zip_structure.md
+# PDF 压缩包结构规范
+
+## 压缩包格式
+
+```
+bids_package.zip
+├── manifest.csv                    # 必需：线索清单文件
+├── 线索名称1_招标文件.pdf          # 招标文件
+├── 线索名称2_技术任务书.docx       # 技术任务书
+├── 线索名称3_SOR.pdf              # SOR 文件
+… +76 lines
+
+● Write(agent_config\processing_workflow.py)
+Wrote 358 lines to agent_config\processing_workflow.py
+""招标文件智能体处理流程
+
+义 Agent 接收文件、抽取信息、赋予标签、输出结论的完整流程
+""
+
+rom typing import Dict, List, Any, Optional
+rom dataclasses import dataclass
+rom enum import Enum
+mport json
+… +349 lines
+
+● Write(agent_config\output_template.json)
+Wrote 211 lines to agent_config\output_template.json
+{
+  "task_info": {
+    "task_id": "task_20260627_001",
+    "agent_id": "bid_extraction_agent",
+    "created_at": "2026-06-27T10:30:00Z",
+    "completed_at": "2026-06-27T10:35:00Z",
+    "status": "completed",
+    "input_type": "zip",
+    "input_file": "bids_package.zip"
+  },
+… +206 lines
+
+  Thought for 36s, read 1 file
+
+● Write(CLAUDE.md)
+Added 297 lines, removed 27 lines
+
+## API 接口总览
+
+| 序号 | 接口路径 | 功能 | 方法 |
+|------|----------|------|------|
+| 1 | `/api/v1/bid/extract` | 招标文件信息抽取 | POST |
+| 2 | `/api/v1/company/extract` | 公司信息抽取 | POST |
+| 序号 | 接口路径 | 功能 | 方法 | 模块 |
+|------|----------|------|------|------|
+| 1 | `/api/v1/bid/extract` | 招标文件信息抽取 | POST | 信息抽取 |
+| 2 | `/api/v1/company/extract` | 公司信息抽取 | POST | 信息抽取 |
+| 3 | `/api/v1/agent/bid/upload/csv` | 上传 CSV 线索数据 | POST | Agent 封装 |
+| 4 | `/api/v1/agent/bid/upload/zip` | 上传 PDF 压缩包 | POST | Agent 封装 |
+| 5 | `/api/v1/agent/bid/task/{task_id}` | 查询任务状态 | GET | Agent 封装 |
+| 6 | `/api/v1/agent/bid/results/{task_id}` | 获取抽取结果 | GET | Agent 封装 |
+| 7 | `/api/v1/agent/bid/export/{task_id}` | 导出结果 | GET | Agent 封装 |
+
+**共计 2 个 API 接口**
+**共计 7 个 API 接口**
+
+---
+
+## 接口详情
+## 一、信息抽取接口
+
+### 1. 招标文件信息抽取
+
+
+{
+    "file_path": "string",           // 必填，招标文件路径
+    "api_key": "string|null",        // 可选，OpenAI API Key
+    "base_url": "string",            // 可选，API 基础地址，默认 https://api.openai-next.com/v1
+    "base_url": "string",            // 可选，API 基础地址
+    "model": "string",               // 可选，模型名称，默认 gpt-4o
+    "max_document_chars": 120000,    // 可选，最大文档字符数
+    "temperature": 0                 // 可选，模型温度
+
+
+---
+
+## 通用说明
+## 二、Agent 封装接口
+
+### 3. 上传 CSV 线索数据
+
+**接口路径**: `POST /api/v1/agent/bid/upload/csv`
+
+**功能描述**: 批量上传线索数据，Agent 自动处理并抽取招标文件信息
+
+**请求参数** (multipart/form-data):
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| file | file | 是 | CSV 文件 |
+| agent_id | string | 否 | 智能体 ID，默认 bid_extraction_agent |
+
+**CSV 文件格式**:
+
+```csv
+线索编号,线索名称,招标人,项目名称,文件路径,文件类型,备注
+BL-2026-001,东风汽车售后项目,东风汽车集团,东风汽车售后服务智能化平台建设项目,D:/uploads/bids/东风招标
+文件.pdf,招标文件,重点客户
+BL-2026-002,上汽智能诊断项目,上汽集团,上汽智能诊断系统采购项目,D:/uploads/bids/上汽招标文件.docx,招标
+文件,
+```
+
+**响应示例**:
+
+```json
+{
+    "task_id": "task_20260627_001",
+    "status": "processing",
+    "total_count": 5,
+    "success_count": 0,
+    "failed_count": 0,
+    "results": []
+}
+```
+
+**curl 示例**:
+
+```bash
+curl -X POST "http://localhost:8000/api/v1/agent/bid/upload/csv" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "file=@线索数据.csv"
+```
+
+---
+
+### 4. 上传 PDF 压缩包
+
+**接口路径**: `POST /api/v1/agent/bid/upload/zip`
+
+**功能描述**: 上传包含多个招标文件的 ZIP 压缩包，Agent 解析并处理
+
+**请求参数** (multipart/form-data):
+
+| 参数名 | 类型 | 必填 | 说明 |
+|--------|------|------|------|
+| file | file | 是 | ZIP 压缩包 |
+| agent_id | string | 否 | 智能体 ID |
+
+**压缩包结构**:
+
+```
+bids_package.zip
+├── manifest.csv                    # 必需：线索清单
+├── 东风汽车售后项目_招标文件.pdf
+├── 上汽智能诊断项目_招标文件.docx
+├── 北汽远程诊断平台_技术任务书.pdf
+└── ...
+```
+
+**manifest.csv 格式**:
+
+```csv
+lead_id,lead_name,bid_file,file_type,client_name,project_name,notes
+BL-2026-001,东风汽车售后项目,东风招标文件.pdf,招标文件,东风汽车集团,东风汽车售后服务智能化平台建设项目
+,重点客户
+BL-2026-002,上汽智能诊断项目,上汽招标文件.docx,招标文件,上汽集团,上汽智能诊断系统采购项目,
+```
+
+**响应示例**:
+
+```json
+{
+    "task_id": "task_20260627_002",
+    "status": "processing",
+    "files_processed": 0,
+    "results": []
+}
+```
+
+**curl 示例**:
+
+```bash
+curl -X POST "http://localhost:8000/api/v1/agent/bid/upload/zip" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -F "file=@bids_package.zip"
+```
+
+---
+
+### 5. 查询任务状态
+
+**接口路径**: `GET /api/v1/agent/bid/task/{task_id}`
+
+**功能描述**: 查询处理任务的当前状态和进度
+
+**路径参数**:
+
+| 参数名 | 类型 | 说明 |
+|--------|------|------|
+| task_id | string | 任务 ID |
+
+**响应示例**:
+
+```json
+{
+    "task_id": "task_20260627_001",
+    "status": "completed",
+    "progress": 100,
+    "current_step": "完成",
+    "created_at": "2026-06-27T10:30:00Z",
+    "completed_at": "2026-06-27T10:35:00Z",
+    "summary": {
+        "total": 5,
+        "success": 4,
+        "failed": 1,
+        "success_rate": "80.0%"
+    }
+}
+```
+
+**curl 示例**:
+
+```bash
+curl -X GET "http://localhost:8000/api/v1/agent/bid/task/task_20260627_001" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+---
+
+### 6. 获取抽取结果
+
+**接口路径**: `GET /api/v1/agent/bid/results/{task_id}`
+
+**功能描述**: 获取任务的完整抽取结果，包含标签和结论
+
+**响应示例**:
+
+```json
+{
+    "task_id": "task_20260627_001",
+    "summary": {
+        "total": 5,
+        "success": 4,
+        "failed": 1
+    },
+    "results": [
+        {
+            "lead_id": "BL-2026-001",
+            "lead_name": "东风汽车售后项目",
+            "status": "success",
+            "tags": [
+                "industry:汽车",
+                "business:智能诊修",
+                "business:售后服务",
+                "qualification:高资质"
+            ],
+            "conclusion": "项目【东风汽车售后服务智能化平台建设项目】来自客户【东风汽车集团】；业务关
+键词匹配：智能诊修、远程诊断；资质要求：成立年限3年以上，注册资金1000万元以上",
+            "match_score": 85,
+            "recommendation": "推荐投标",
+            "extracted_fields": {
+                "基础信息": { ... },
+                "目标客户筛选": { ... },
+                "业务范围筛选": { ... },
+                "公司资质筛选": { ... }
+            }
+        }
+    ]
+}
+```
+
+**curl 示例**:
+
+```bash
+curl -X GET "http://localhost:8000/api/v1/agent/bid/results/task_20260627_001" \
+  -H "Authorization: Bearer YOUR_API_KEY"
+```
+
+---
+
+### 7. 导出结果
+
+**接口路径**: `GET /api/v1/agent/bid/export/{task_id}`
+
+**功能描述**: 导出抽取结果为 CSV 或 JSON 格式
+
+**查询参数**:
+
+| 参数名 | 类型 | 默认值 | 说明 |
+|--------|------|--------|------|
+| format | string | csv | 导出格式：csv 或 json |
+
+**响应**: 文件下载
+
+**curl 示例**:
+
+```bash
+# 导出 CSV
+curl -X GET "http://localhost:8000/api/v1/agent/bid/export/task_20260627_001?format=csv" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -o results.csv
+
+# 导出 JSON
+curl -X GET "http://localhost:8000/api/v1/agent/bid/export/task_20260627_001?format=json" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -o results.json
+```
+
+---
+
+## 三、标签分类体系
+
+### 标签类别
+
+| 类别 | 标签示例 | 说明 |
+|------|----------|------|
+| industry (行业) | 汽车、智能制造、信息技术 | 项目所属行业 |
+| business (业务) | 智能诊修、售后服务、数据平台 | 业务范围匹配 |
+| qualification (资质) | 高资质、中资质、基础资质 | 投标资质要求 |
+| scale (规模) | 大型项目、中型项目、小型项目 | 项目金额规模 |
+| urgency (紧急) | 紧急、常规、计划性 | 投标截止时间 |
+
+### 标签匹配规则
+
+- 匹配模式：关键词匹配
+- 每个类别最多 3 个标签
+- 匹配数量：至少 1 个关键词命中
+
+---
+
+## 四、通用说明
+
+### 支持的文件格式
+
+| 格式 | 扩展名 | 说明 |
+|------|--------|------|
+| Word 文档 | .docx, .doc | 使用 python-docx 解析 |
+| PDF 文件 | .pdf | 使用 pypdf 解析（仅支持文字型） |
+| PDF 文件 | .pdf | 使用 pypdf 解析 |
+| RTF 文件 | .rtf | 使用 striprtf 解析 |
+| 文本文件 | .txt, .md, .csv | 直接读取 |
+| 压缩包 | .zip | 解压后处理 |
+
+### 认证方式
+
+
+
+---
+
+## 文件结构
+## 五、文件结构
+
+```
+api_requests/
+├── README.md                      # 接口说明文档
+├── __init__.py                    # Python 包初始化
+├── bid_extraction_api.py          # 招标文件抽取接口
+└── company_extraction_api.py      # 公司信息抽取接口
+hc_test/
+├── CLAUDE.md                       # 本文件
+├── api_requests/                   # 接口定义
+│   ├── bid_extraction_api.py       # 招标文件抽取接口
+│   └── company_extraction_api.py   # 公司信息抽取接口
+├── agent_config/                   # Agent 配置
+│   ├── agent_definition.json       # Agent 定义
+│   ├── api_endpoints.json          # API 端点配置
+│   ├── tag_definition.json         # 标签定义
+│   ├── csv_template.csv            # CSV 模板
+│   ├── zip_structure.md            # 压缩包结构说明
+│   ├── processing_workflow.py      # 处理流程代码
+│   └── output_template.json        # 输出结果模板
+└── data_io/                        # 数据输入输出
+    ├── sample_input/               # 输入样本
+    └── sample_output/              # 输出结果
+```
+
+---
+
+## 调用示例
+## 六、调用示例
+
+### Python 调用
+
+```python
+import requests
+
+# 招标文件抽取
+response = requests.post(
+    "http://localhost:8000/api/v1/bid/extract",
+    json={"file_path": "招标文件.docx"},
+# 上传 CSV 文件
+with open("线索数据.csv", "rb") as f:
+    response = requests.post(
+        "http://localhost:8000/api/v1/agent/bid/upload/csv",
+        files={"file": f},
+        headers={"Authorization": "Bearer YOUR_API_KEY"}
+    )
+task = response.json()
+task_id = task["task_id"]
+
+# 查询任务状态
+status = requests.get(
+    f"http://localhost:8000/api/v1/agent/bid/task/{task_id}",
+    headers={"Authorization": "Bearer YOUR_API_KEY"}
+)
+result = response.json()
+).json()
+
+# 公司信息抽取
+response = requests.post(
+    "http://localhost:8000/api/v1/company/extract",
+    json={"file_path": "公司介绍.pdf"},
+# 获取结果
+results = requests.get(
+    f"http://localhost:8000/api/v1/agent/bid/results/{task_id}",
+    headers={"Authorization": "Bearer YOUR_API_KEY"}
+).json()
+
+# 导出 CSV
+response = requests.get(
+    f"http://localhost:8000/api/v1/agent/bid/export/{task_id}?format=csv",
+    headers={"Authorization": "Bearer YOUR_API_KEY"}
+)
+result = response.json()
+with open("results.csv", "wb") as f:
+    f.write(response.content)
+```
+
+### 使用内置函数
+
+  Thought for 14s
+
+已完成 Agent 封装配置！以下是创建的文件和接口：
+
+---
+📁 新建的 Agent 配置文件
+
+agent_config/
+├── agent_definition.json       # Agent 智能体定义
+├── api_endpoints.json          # API 接口端点配置
+├── tag_definition.json         # 标签分类体系定义
+├── csv_template.csv            # CSV 导入模板
+├── zip_structure.md            # 压缩包结构说明
+├── processing_workflow.py      # 处理流程代码
+└── output_template.json        # 输出结果模板
+
+---
+🔌 API 接口总览（共 7 个）
+
+┌──────┬─────────────────────────────────────┬───────────────────┬──────┐
+│ 序号 │              接口路径               │       功能        │ 方法 │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 1    │ /api/v1/bid/extract                 │ 招标文件信息抽取  │ POST │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 2    │ /api/v1/company/extract             │ 公司信息抽取      │ POST │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 3    │ /api/v1/agent/bid/upload/csv        │ 上传 CSV 线索数据 │ POST │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 4    │ /api/v1/agent/bid/upload/zip        │ 上传 PDF 压缩包   │ POST │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 5    │ /api/v1/agent/bid/task/{task_id}    │ 查询任务状态      │ GET  │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 6    │ /api/v1/agent/bid/results/{task_id} │ 获取抽取结果      │ GET  │
+├──────┼─────────────────────────────────────┼───────────────────┼──────┤
+│ 7    │ /api/v1/agent/bid/export/{task_id}  │ 导出结果          │ GET  │
+└──────┴─────────────────────────────────────┴───────────────────┴──────┘
+
+---
+🏷️ 标签分类体系
+
+┌──────────────────────┬──────────────────────────────┬──────────────┐
+│         类别         │           标签示例           │     说明     │
+├──────────────────────┼──────────────────────────────┼──────────────┤
+│ industry (行业)      │ 汽车、智能制造、信息技术     │ 项目所属行业 │
+├──────────────────────┼──────────────────────────────┼──────────────┤
+│ business (业务)      │ 智能诊修、售后服务、数据平台 │ 业务范围匹配 │
+├──────────────────────┼──────────────────────────────┼──────────────┤
+│ qualification (资质) │ 高资质、中资质、基础资质     │ 投标资质要求 │
+├──────────────────────┼──────────────────────────────┼──────────────┤
+│ scale (规模)         │ 大型项目、中型项目、小型项目 │ 项目金额规模 │
+├──────────────────────┼──────────────────────────────┼──────────────┤
+│ urgency (紧急)       │ 紧急、常规、计划性           │ 投标截止时间 │
+└──────────────────────┴──────────────────────────────┴──────────────┘
+
+---
+📤 两种导入方式
+
+方式一：CSV 导入
+
+csv
+线索编号,线索名称,招标人,项目名称,文件路径,文件类型,备注
+BL-2026-001,东风汽车售后项目,东风汽车集团,东风汽车售后服务智能化平台建设项目,D:/uploads/bids/东风招标文件.pdf,招标文件,重点客户
+
+方式二：ZIP 压缩包上传
+
+bids_package.zip
+├── manifest.csv                    # 线索清单
+├── 东风汽车售后项目_招标文件.pdf
+├── 上汽智能诊断项目_招标文件.docx
+└── ...
+
+---
+🔄 处理流程
+
+上传文件 → 解析文件 → 信息抽取 → 标签赋予 → 结论生成 → 结果输出
+    ↓           ↓           ↓           ↓           ↓
+  CSV/ZIP    提取PDF    调用LLM    关键词匹配   生成摘要    JSON/CSV
+
+---
+📊 输出结果示例
+
+{
+    "lead_id": "BL-2026-001",
+    "lead_name": "东风汽车售后项目",
+    "status": "success",
+    "tags": ["industry:汽车", "business:智能诊修", "qualification:高资质"],
+    "conclusion": "项目【东风汽车售后服务智能化平台建设项目】来自客户【东风汽车集团】；业务关键词匹配：智能诊修、远程诊断",
+    "match_score": 85,
+    "recommendation": "推荐投标"
+}
+
+---
+📄 已更新文件
+
+- CLAUDE.md - 更新为完整的 7 个 API 接口文档
+
+✻ Cooked for 5m 22s
+
+❯ 把7个api接口文档都作为基础功能配置全部放到http://localhost:5173/?tab=settings系统设置中支持切换，支持逐层渐进式打开展示，设计多层级点击进入显示。能够让新入行的后端开发小白也能够快速上手使用进入开发配置。
+
+  Thought for 14s
+
+我来设计一个多层级渐进式的系统设置页面，让新手开发者也能快速上手。
+
+● Write(frontend\src\pages\Settings\index.tsx)
+Wrote 128 lines to frontend\src\pages\Settings\index.tsx
+import React, { useState } from 'react';
+import { Tabs, Card, Steps, Collapse, Tag, Button, Space, Typography, Divider, Alert } from 'antd';
+import {
+  ApiOutlined,
+  FileTextOutlined,
+  UploadOutlined,
+  SearchOutlined,
+  DownloadOutlined,
+  RocketOutlined,
+  BookOutlined,
+… +118 lines
+
+● Write(frontend\src\pages\Settings\components\QuickStart.tsx)
+Wrote 214 lines to frontend\src\pages\Settings\components\QuickStart.tsx
+mport React from 'react';
+mport { Card, Steps, Typography, Alert, Button, Space, Collapse, Tag, Divider } from 'antd';
+mport {
+ RocketOutlined,
+ SettingOutlined,
+ PlayCircleOutlined,
+ CheckCircleOutlined,
+ CopyOutlined
+ from '@ant-design/icons';
+… +206 lines
+
+● Write(frontend\src\pages\Settings\components\ExtractionApi.tsx)
+Wrote 386 lines to frontend\src\pages\Settings\components\ExtractionApi.tsx
+import React, { useState } from 'react';
+import { Card, Collapse, Tag, Button, Space, Typography, Tabs, Alert, Input, Select } from 'antd';
+import { CopyOutlined, PlayCircleOutlined, BookOutlined } from '@ant-design/icons';
+
+const { Title, Paragraph, Text } = Typography;
+const { TextArea } = Input;
+
+const ExtractionApi: React.FC = () => {
+  const [activeApi, setActiveApi] = useState('bid');
+  const [testInput, setTestInput] = useState('');
+… +378 lines
+
+● Write(frontend\src\pages\Settings\components\AgentApi.tsx)
+Wrote 341 lines to frontend\src\pages\Settings\components\AgentApi.tsx
+mport React from 'react';
+mport { Card, Collapse, Tag, Typography, Alert, Tabs, Button, Space } from 'antd';
+mport {
+ RocketOutlined,
+ UploadOutlined,
+ SearchOutlined,
+ DownloadOutlined,
+ FileTextOutlined
+ from '@ant-design/icons';
+… +335 lines
+
+● Write(frontend\src\pages\Settings\components\FileUpload.tsx)
+Wrote 224 lines to frontend\src\pages\Settings\components\FileUpload.tsx
+import React from 'react';
+import { Card, Upload, Button, Typography, Alert, Space, Tag, Collapse } from 'antd';
+import { UploadOutlined, FileTextOutlined, InboxOutlined } from '@ant-design/icons';
+
+const { Title, Paragraph, Text } = Typography;
+const { Dragger } = Upload;
+
+const FileUpload: React.FC = () => {
+  const uploadProps = {
+    name: 'file',
+… +223 lines
+
+● Write(frontend\src\pages\Settings\components\TagSystem.tsx)
+Wrote 168 lines to frontend\src\pages\Settings\components\TagSystem.tsx
+import React from 'react';
+import { Card, Tag, Typography, Collapse, Table, Space, Alert } from 'antd';
+import { SettingOutlined, TagsOutlined } from '@ant-design/icons';
+
+const { Title, Paragraph, Text } = Typography;
+
+const TagSystem: React.FC = () => {
+  const tagCategories = [
+    {
+      key: 'industry',
+… +161 lines
+
+● Write(frontend\src\pages\Settings\components\ApiOverview.tsx)
+Wrote 266 lines to frontend\src\pages\Settings\components\ApiOverview.tsx
+import React from 'react';
+import { Card, Table, Tag, Typography, Space, Button, Collapse } from 'antd';
+import {
+  ApiOutlined,
+  CopyOutlined,
+  PlayCircleOutlined,
+  FileTextOutlined,
+  RocketOutlined,
+  UploadOutlined,
+  SearchOutlined,
+… +256 lines
+
+  Thought for 11s
+
+已完成系统设置页面的完整设计！以下是创建的文件结构和功能说明：
+
+---
+📁 前端页面文件结构
+
+frontend/src/pages/Settings/
+├── index.tsx                      # 主页面入口
+└── components/
+    ├── QuickStart.tsx             # 快速入门指南
+    ├── ExtractionApi.tsx          # 信息抽取接口
+    ├── AgentApi.tsx               # Agent 封装接口
+    ├── FileUpload.tsx             # 文件上传配置
+    ├── TagSystem.tsx              # 标签系统配置
+    └── ApiOverview.tsx            # 接口总览
+
+---
+🎯 页面功能设计
+
+左侧导航标签页
+
+┌────────────────┬──────┬───────────────────────────┐
+│      标签      │ 图标 │           功能            │
+├────────────────┼──────┼───────────────────────────┤
+│ 快速入门       │ 📖   │ 4 步骤引导新手上手        │
+├────────────────┼──────┼───────────────────────────┤
+│ 信息抽取接口   │ 📄   │ 招标文件/公司信息抽取详情 │
+├────────────────┼──────┼───────────────────────────┤
+│ Agent 封装接口 │ 🚀   │ 批量处理、CSV/ZIP 上传    │
+├────────────────┼──────┼───────────────────────────┤
+│ 文件上传配置   │ 📤   │ 拖拽上传、模板下载        │
+├────────────────┼──────┼───────────────────────────┤
+│ 标签系统       │ ⚙️   │ 5 大类标签配置            │
+├────────────────┼──────┼───────────────────────────┤
+│ 接口总览       │ 🔌   │ 7 个接口一览表            │
+└────────────────┴──────┴───────────────────────────┘
+
+---
+📖 渐进式展示设计
+
+第一层：快速入门（新手引导）
+
+┌─────────────────────────────────────────────────────────┐
+│  🚀 快速入门指南                                         │
+├─────────────────────────────────────────────────────────┤
+│  步骤 1：了解系统功能                                     │
+│    └─ 查看支持的文件格式（折叠展开）                       │
+│                                                         │
+│  步骤 2：配置环境变量                                     │
+│    └─ 设置 API Key（代码示例）                            │
+│                                                         │
+│  步骤 3：测试第一个接口                                   │
+│    └─ cURL 示例 + 预期响应                               │
+│                                                         │
+│  步骤 4：批量处理（进阶）                                 │
+│    └─ CSV 导入 / ZIP 上传                                │
+└─────────────────────────────────────────────────────────┘
+
+第二层：接口详情（逐个展开）
+
+┌─────────────────────────────────────────────────────────┐
+│  招标文件抽取                                            │
+├─────────────────────────────────────────────────────────┤
+│  ▶ 接口概述                                              │
+│  ▶ 请求参数（表格展示）                                   │
+│  ▶ 响应字段（折叠分组）                                   │
+│    ├─ 元信息                                             │
+│    ├─ 基础信息                                           │
+│    ├─ 目标客户筛选                                       │
+│    ├─ 业务范围筛选                                       │
+│    └─ 公司资质筛选                                       │
+│  ▶ 代码示例（cURL / Python）                             │
+│  ▶ 在线测试（输入框 + 发送按钮）                          │
+└─────────────────────────────────────────────────────────┘
+
+第三层：标签系统（分类展示）
+
+┌─────────────────────────────────────────────────────────┐
+│  标签分类系统                                            │
+├─────────────────────────────────────────────────────────┤
+│  ▶ 行业标签 (industry)                                   │
+│    └─ 汽车 | 智能制造 | 信息技术 | 政府                    │
+│                                                         │
+│  ▶ 业务标签 (business)                                   │
+│    └─ 智能诊修 | 售后服务 | 数据平台 | 物联网              │
+│                                                         │
+│  ▶ 资质标签 (qualification)                              │
+│    └─ 高资质 | 中资质 | 基础资质                          │
+│                                                         │
+│  ▶ 规模标签 (scale)                                      │
+│    └─ 大型项目 | 中型项目 | 小型项目                       │
+│                                                         │
+│  ▶ 紧急程度 (urgency)                                    │
+│    └─ 紧急 | 常规 | 计划性                               │
+└─────────────────────────────────────────────────────────┘
+
+---
+🔌 7 个 API 接口总览
+
+┌──────┬──────┬─────────────────────────────────────┬───────────────────┬────────────┐
+│ 序号 │ 方法 │              接口路径               │       名称        │    模块    │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 1    │ POST │ /api/v1/bid/extract                 │ 招标文件信息抽取  │ 信息抽取   │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 2    │ POST │ /api/v1/company/extract             │ 公司信息抽取      │ 信息抽取   │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 3    │ POST │ /api/v1/agent/bid/upload/csv        │ 上传 CSV 线索数据 │ Agent 封装 │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 4    │ POST │ /api/v1/agent/bid/upload/zip        │ 上传 PDF 压缩包   │ Agent 封装 │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 5    │ GET  │ /api/v1/agent/bid/task/{task_id}    │ 查询任务状态      │ Agent 封装 │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 6    │ GET  │ /api/v1/agent/bid/results/{task_id} │ 获取抽取结果      │ Agent 封装 │
+├──────┼──────┼─────────────────────────────────────┼───────────────────┼────────────┤
+│ 7    │ GET  │ /api/v1/agent/bid/export/{task_id}  │ 导出结果          │ Agent 封装 │
+└──────┴──────┴─────────────────────────────────────┴───────────────────┴────────────┘
+
+---
+🎨 界面特点
+
+新手友好设计
+
+1. 步骤引导 - 4 步骤进度条，逐步引导
+2. 代码高亮 - 深色背景代码块，语法高亮
+3. 一键复制 - 代码示例支持一键复制
+4. 折叠展开 - 详细内容默认折叠，点击展开
+5. 在线测试 - 接口支持在线测试功能
+
+多层级导航
+
+一级：左侧标签页切换
+  ↓
+二级：折叠面板展开
+  ↓
+三级：表格/代码详情
+  ↓
+四级：在线测试/下载
+
+---
+📝 使用说明
+
+访问 http://localhost:5173/?tab=settings 即可看到：
+
+1. 快速入门 - 新手必看，5 分钟上手
+2. 接口详情 - 点击展开查看完整参数
+3. 代码示例 - 复制即用的 cURL/Python 代码
+4. 在线测试 - 直接在页面测试接口
+5. 标签配置 - 了解标签分类规则
+
+✻ Churned for 7m 27s
+
+❯ 检查页面当前页面没有正确显示对应的接口和代码显示内容，
+
+  Thought for 45s, searched for 1 pattern, read 3 files
+
+让我检查一下项目结构，创建必要的路由配置和样式文件：
+
+  Thought for 8s, searched for 1 pattern
+
+我发现问题了！项目缺少必要的路由配置和主入口文件。让我创建完整的前端项目结构：
+
+● Write(frontend\src\App.tsx)
+Wrote 24 lines to frontend\src\App.tsx
+import React, { Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ConfigProvider, Spin } from 'antd';
+import zhCN from 'antd/locale/zh_CN';
+import Settings from './pages/Settings';
+import './App.css';
+
+const App: React.FC = () => {
+  return (
+    <ConfigProvider locale={zhCN}>
+… +15 lines
+
+● Write(frontend\src\App.css)
+Wrote 101 lines to frontend\src\App.css
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-seri
+f;
+  -webkit-font-smoothing: antialiased;
+… +91 lines
+
+● Write(frontend\src\main.tsx)
+Wrote 10 lines to frontend\src\main.tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './App.css';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+
+● Write(frontend\index.html)
+Wrote 13 lines to frontend\index.html
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>系统设置 - API 接口配置</title>
+  </head>
+  <body>
+    <div id="root"></div>
+… +3 lines
+
+● Write(frontend\package.json)
+Wrote 25 lines to frontend\package.json
+{
+  "name": "hc-test-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+… +15 lines
+
+● Write(frontend\tsconfig.json)
+Wrote 25 lines to frontend\tsconfig.json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "useDefineForClassFields": true,
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+… +15 lines
+
+● Write(frontend\tsconfig.node.json)
+Wrote 10 lines to frontend\tsconfig.node.json
+{
+  "compilerOptions": {
+    "composite": true,
+    "skipLibCheck": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "allowSyntheticDefaultImports": true
+  },
+  "include": ["vite.config.ts"]
+}
+
+● Write(frontend\vite.config.ts)
+Wrote 16 lines to frontend\vite.config.ts
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
+
+export default defineConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src')
+    }
+… +6 lines
+
+  Thought for 7s
+
+现在让我检查并修复组件中的潜在问题：
+
+  Thought for 7s, read 1 file
+
+● Write(frontend\README.md)
+Wrote 77 lines to frontend\README.md
+# 前端项目 - 系统设置页面
+
+## 快速开始
+
+### 安装依赖
+
+```bash
+cd frontend
+npm install
+```
+… +67 lines
+
+  Thought for 6s
+
+● Write(frontend\start.bat)
+Wrote 35 lines to frontend\start.bat
+@echo off
+echo ========================================
+echo   系统设置页面 - 启动脚本
+echo ========================================
+echo.
+
+echo [1/3] 检查 Node.js 环境...
+node --version >nul 2>&1
+if %errorlevel% neq 0 (
+    echo 错误: 未检测到 Node.js，请先安装 Node.js
+… +25 lines
+
+  Thought for 5s
